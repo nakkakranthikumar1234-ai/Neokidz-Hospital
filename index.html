@@ -807,12 +807,26 @@
       <button
         onclick="closeLightbox()"
         aria-label="Close Preview"
-        class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white text-brand-deepest font-extrabold flex items-center justify-center shadow-lg hover:bg-brand-light"
+        class="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-white text-brand-deepest font-extrabold flex items-center justify-center shadow-lg hover:bg-brand-light"
       >
         ✕
       </button>
-      <div class="relative bg-black flex items-center justify-center max-h-[75vh]">
+      <div class="relative bg-black flex items-center justify-center min-h-[300px] max-h-[75vh]">
+        <button
+          onclick="navigateLightbox(-1)"
+          aria-label="Previous Photo"
+          class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-brand-deepest font-extrabold flex items-center justify-center shadow-lg transition"
+        >
+          ‹
+        </button>
         <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain" />
+        <button
+          onclick="navigateLightbox(1)"
+          aria-label="Next Photo"
+          class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-brand-deepest font-extrabold flex items-center justify-center shadow-lg transition"
+        >
+          ›
+        </button>
         <div class="watermark-pill absolute bottom-3 right-3 px-3 py-1.5 rounded-xl flex items-center gap-2">
           <img
             src="Neokidz%20hospital%20logo.jpg"
@@ -823,9 +837,12 @@
           <span class="text-xs font-bold text-white">NEOKIDZ HOSPITAL, Tadepalligudem</span>
         </div>
       </div>
-      <div class="p-4 bg-brand-deepest text-white flex items-center justify-between">
-        <span id="lightbox-title" class="font-bold text-sm sm:text-base"></span>
-        <span id="lightbox-cat" class="text-xs px-3 py-1 rounded-full bg-brand-primary text-purple-100 font-semibold"></span>
+      <div class="p-4 bg-brand-deepest text-white flex items-center justify-between gap-2">
+        <div>
+          <span id="lightbox-title" class="font-bold text-sm sm:text-base block"></span>
+          <span id="lightbox-counter" class="text-xs text-purple-300"></span>
+        </div>
+        <span id="lightbox-cat" class="text-xs px-3 py-1 rounded-full bg-brand-primary text-purple-100 font-semibold shrink-0"></span>
       </div>
     </div>
   </div>
@@ -1112,6 +1129,168 @@
     }
 
     // =========================================================================
+    // 5. COMPLETE 76 SERVICES, TREATMENTS, SURGERY & FACILITIES DIRECTORY
+    // =========================================================================
+    const allServicesData = [
+      // Pediatric & Neonatal Care
+      { name: 'Pediatric Care', cat: 'Pediatric & Neonatal' },
+      { name: 'Neonatology Care', cat: 'Pediatric & Neonatal' },
+      { name: '24/7 Paediatric Critical Care Emergency Services', cat: 'Pediatric & Neonatal' },
+      { name: '24/7 Neonatal Care Services', cat: 'Pediatric & Neonatal' },
+      { name: 'Neonatal Nursing', cat: 'Pediatric & Neonatal' },
+      { name: 'Newborn Check-Up', cat: 'Pediatric & Neonatal' },
+      { name: 'Neonatal Counselling', cat: 'Pediatric & Neonatal' },
+      { name: 'Neonatal Illness & Sick New Born Care', cat: 'Pediatric & Neonatal' },
+      { name: 'New Born Mother Counseling', cat: 'Pediatric & Neonatal' },
+      { name: 'Neuro-development of Premature Babies', cat: 'Pediatric & Neonatal' },
+      { name: 'Growth Monitoring', cat: 'Pediatric & Neonatal' },
+      { name: 'Growth Assessment', cat: 'Pediatric & Neonatal' },
+      { name: 'Vaccination', cat: 'Pediatric & Neonatal' },
+      { name: 'Pediatric & Adolescent Vaccination', cat: 'Pediatric & Neonatal' },
+      { name: 'Infant & Child Nutrition', cat: 'Pediatric & Neonatal' },
+      { name: 'Baby Nutrition', cat: 'Pediatric & Neonatal' },
+      { name: 'Nutrition Counselling', cat: 'Pediatric & Neonatal' },
+      { name: 'Diet Counselling For Children', cat: 'Pediatric & Neonatal' },
+      { name: 'Lactation Counselling', cat: 'Pediatric & Neonatal' },
+      { name: 'Child Counselling', cat: 'Pediatric & Neonatal' },
+      { name: 'Behavioral Counselling', cat: 'Pediatric & Neonatal' },
+      { name: 'Habit Correction', cat: 'Pediatric & Neonatal' },
+      { name: 'Child Adolescent', cat: 'Pediatric & Neonatal' },
+      { name: 'Children Eyecare', cat: 'Pediatric & Neonatal' },
+      { name: 'De-Worming', cat: 'Pediatric & Neonatal' },
+      { name: 'Viral Fever (Treatment)', cat: 'Pediatric & Neonatal' },
+
+      // ENT, Hearing & Endoscopy
+      { name: 'Ent Checkup (General)', cat: 'ENT & Hearing' },
+      { name: 'Ent Examination', cat: 'ENT & Hearing' },
+      { name: 'Ear Cleaning', cat: 'ENT & Hearing' },
+      { name: 'Ear Piercing', cat: 'ENT & Hearing' },
+      { name: 'Ear Microscopy', cat: 'ENT & Hearing' },
+      { name: 'ENT Endoscopy', cat: 'ENT & Hearing' },
+      { name: 'Video Endoscopy', cat: 'ENT & Hearing' },
+      { name: 'Ear Endoscopy', cat: 'ENT & Hearing' },
+      { name: 'Endoscopy', cat: 'ENT & Hearing' },
+      { name: 'Digital Hearing Aid Trail & Fitting', cat: 'ENT & Hearing' },
+      { name: 'Provides Hearing Aid', cat: 'ENT & Hearing' },
+      { name: 'Hearing Aid Counselling', cat: 'ENT & Hearing' },
+      { name: 'Hearing Aid Fitting Service', cat: 'ENT & Hearing' },
+      { name: 'Delayed speech and language development', cat: 'ENT & Hearing' },
+
+      // Surgery & Procedures
+      { name: 'Pediatric Otolaryngology (Surgery)', cat: 'Surgery & Procedures' },
+      { name: 'Pediatric Surgical Consultation', cat: 'Surgery & Procedures' },
+      { name: 'Adeno Tonsillectomy', cat: 'Surgery & Procedures' },
+      { name: 'Tongue Tie Release', cat: 'Surgery & Procedures' },
+      { name: 'Earlobe Repair', cat: 'Surgery & Procedures' },
+      { name: 'Foreign Body Removal', cat: 'Surgery & Procedures' },
+      { name: 'Small Surgical Procedures', cat: 'Surgery & Procedures' },
+      { name: 'Biopsy', cat: 'Surgery & Procedures' },
+      { name: 'Tubectomy', cat: 'Surgery & Procedures' },
+      { name: 'Castration', cat: 'Surgery & Procedures' },
+      { name: 'Preoperative Care', cat: 'Surgery & Procedures' },
+      { name: 'Post Operative Care', cat: 'Surgery & Procedures' },
+      { name: 'Epidural Test Dose', cat: 'Surgery & Procedures' },
+      { name: 'Pediatric Wound Dressing', cat: 'Surgery & Procedures' },
+      { name: 'Pediatric Wound Debridement', cat: 'Surgery & Procedures' },
+      { name: 'Bandaging', cat: 'Surgery & Procedures' },
+
+      // Emergency, Diagnostics & General Care
+      { name: 'Open 24x7', cat: 'Emergency & Diagnostics' },
+      { name: 'Emergency Service', cat: 'Emergency & Diagnostics' },
+      { name: '24 Hours Emergency Service', cat: 'Emergency & Diagnostics' },
+      { name: '24 Hours Centralised Oxygen', cat: 'Emergency & Diagnostics' },
+      { name: '24 Hours In-House Consultants', cat: 'Emergency & Diagnostics' },
+      { name: '24 Hours Sample Collection', cat: 'Emergency & Diagnostics' },
+      { name: 'Blood Sample Collection', cat: 'Emergency & Diagnostics' },
+      { name: 'Diagnostic Services', cat: 'Emergency & Diagnostics' },
+      { name: 'Blood Transfusion', cat: 'Emergency & Diagnostics' },
+      { name: 'Blood Pressure Check-Up', cat: 'Emergency & Diagnostics' },
+      { name: 'Thyroid Care', cat: 'Emergency & Diagnostics' },
+      { name: 'General Check up', cat: 'Emergency & Diagnostics' },
+      { name: 'Preventive Health Check', cat: 'Emergency & Diagnostics' },
+      { name: 'Routine Health Checkup', cat: 'Emergency & Diagnostics' },
+      { name: 'Nursing Care', cat: 'Emergency & Diagnostics' },
+      { name: 'Prescription And Medication', cat: 'Emergency & Diagnostics' },
+
+      // Hospital Facilities
+      { name: 'Common Bathroom', cat: 'Facilities' },
+      { name: 'Wheel Chair Accessible In Car Parking', cat: 'Facilities' },
+      { name: 'Wheel Chair Accessible Entrance And Exit', cat: 'Facilities' },
+      { name: 'Parking Available', cat: 'Facilities' }
+    ];
+
+    let activeServiceCat = 'All';
+
+    function renderServiceTabs() {
+      const tabsEl = document.getElementById('service-tabs');
+      if (!tabsEl) return;
+      const cats = [
+        { id: 'All', en: 'All (76)', te: 'అన్నీ (76)' },
+        { id: 'Pediatric & Neonatal', en: 'Pediatric & Neonatal', te: 'పిల్లలు & NICU' },
+        { id: 'ENT & Hearing', en: 'ENT & Hearing', te: 'ENT & వినికిడి' },
+        { id: 'Surgery & Procedures', en: 'Surgery & Procedures', te: 'శస్త్రచికిత్సలు' },
+        { id: 'Emergency & Diagnostics', en: 'Emergency & Diagnostics', te: 'ఎమర్జెన్సీ & పరీక్షలు' },
+        { id: 'Facilities', en: 'Facilities', te: 'ఆసుపత్రి సదుపాయాలు' }
+      ];
+
+      tabsEl.innerHTML = cats.map(c => `
+        <button
+          onclick="setServiceCategory('${c.id}')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+            activeServiceCat === c.id
+              ? 'bg-brand-dark text-white shadow'
+              : 'bg-white text-slate-700 hover:bg-brand-light border border-purple-100'
+          }"
+        >
+          ${currentLang === 'en' ? c.en : c.te}
+        </button>
+      `).join('');
+    }
+
+    function setServiceCategory(cat) {
+      activeServiceCat = cat;
+      renderServiceTabs();
+      renderServices();
+    }
+
+    function renderServices() {
+      const gridEl = document.getElementById('services-grid');
+      const countEl = document.getElementById('service-count');
+      const searchEl = document.getElementById('service-search');
+      if (!gridEl) return;
+
+      const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const filtered = allServicesData.filter(item => {
+        const matchesCat = activeServiceCat === 'All' || item.cat === activeServiceCat;
+        const matchesQuery = !query || item.name.toLowerCase().includes(query) || item.cat.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (countEl) countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `
+          <div class="col-span-full text-center py-8 bg-brand-lightest rounded-2xl border border-purple-100 text-slate-600 text-sm font-medium">
+            ${currentLang === 'en' ? 'No matching services found. Try another keyword.' : 'సరిపోయే సేవలు కనుగొనబడలేదు. మరొక పదంతో వెతకండి.'}
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-brand-lightest/80 hover:bg-brand-light border border-purple-100 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-accent shrink-0"></span>
+            <span class="text-sm font-bold text-brand-deepest leading-snug">${item.name}</span>
+          </div>
+          <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white text-brand-primary border border-purple-100 shrink-0">
+            ${item.cat}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
     // 6. "OUR VEDIO" SLIDESHOW (All 8 Videos from GitHub Root, Vedio 5 as .webm)
     // =========================================================================
     const hospitalVideos = [
@@ -1166,41 +1345,52 @@
     // 7. COMPLETE PHOTO GALLERY (All 18 Images from File Manager + Lightbox)
     // =========================================================================
     const galleryItems = [
-      { file: 'Hospital Building.png', title: 'Hospital Building', cat: 'Infrastructure' },
-      { file: 'Hospital Entrance.png', title: 'Hospital Entrance', cat: 'Infrastructure' },
-      { file: 'Infant Intensive care 1.png', title: 'Infant Intensive care 1', cat: 'Clinical & NICU' },
-      { file: 'Advanced Operation Theater.png', title: 'Advanced Operation Theater', cat: 'Clinical & NICU' },
-      { file: 'Advanced Equipment.png', title: 'Advanced Equipment', cat: 'Clinical & NICU' },
-      { file: 'Treatment for Neonatal Jaundice.png', title: 'Treatment for Neonatal Jaundice', cat: 'Clinical & NICU' },
-      { file: 'Treatment with Advanced Equipment.png', title: 'Treatment with Advanced Equipment', cat: 'Clinical & NICU' },
-      { file: 'Baby Care.png', title: 'Baby Care', cat: 'Clinical & NICU' },
-      { file: 'Pharmacy.png', title: 'Pharmacy', cat: 'Infrastructure' },
-      { file: 'Waiting hall 1.png', title: 'Waiting hall 1', cat: 'Infrastructure' },
-      { file: 'Waiting Hall 2.png', title: 'Waiting Hall 2', cat: 'Infrastructure' },
-      { file: 'Waiting Hall 3.png', title: 'Waiting Hall 3', cat: 'Infrastructure' },
-      { file: 'Snap with Baby Parents 1.png', title: 'Snap with Baby Parents 1', cat: 'Happy Moments' },
-      { file: 'Snap with Baby Parents 2.png', title: 'Snap with Baby Parents 2', cat: 'Happy Moments' },
-      { file: 'O.P. File.png', title: 'O.P. File', cat: 'Infrastructure' },
-      { file: 'DR. Sneha Reddy.png', title: 'DR. Sneha Reddy', cat: 'Doctors' },
-      { file: 'Dr. Madhu Chaitanya.png', title: 'Dr. Madhu Chaitanya', cat: 'Doctors' },
-      { file: 'Neokidz hospital logo.jpg', title: 'Neokidz hospital logo', cat: 'Brand' }
+      { file: 'Hospital Building.png', title_en: 'Hospital Building', title_te: 'ఆసుపత్రి భవనం', cat: 'Facilities & Building' },
+      { file: 'Hospital Entrance.png', title_en: 'Hospital Entrance', title_te: 'ఆసుపత్రి ప్రవేశ ద్వారం', cat: 'Facilities & Building' },
+      { file: 'Infant Intensive care 1.png', title_en: 'Infant Intensive Care (NICU)', title_te: 'నవజాత శిశువుల ఇంటెన్సివ్ కేర్ (NICU)', cat: 'NICU & Clinical Care' },
+      { file: 'Advanced Operation Theater.png', title_en: 'Advanced Operation Theater', title_te: 'ఆధునిక ఆపరేషన్ థియేటర్', cat: 'NICU & Clinical Care' },
+      { file: 'Advanced Equipment.png', title_en: 'Advanced Equipment', title_te: 'ఆధునిక వైద్య పరికరాలు', cat: 'NICU & Clinical Care' },
+      { file: 'Treatment with Advanced Equipment.png', title_en: 'Treatment with Advanced Equipment', title_te: 'ఆధునిక పరికరాలతో చికిత్స', cat: 'NICU & Clinical Care' },
+      { file: 'Treatment for Neonatal Jaundice.png', title_en: 'Treatment for Neonatal Jaundice', title_te: 'నవజాత శిశువుల కామెర్ల చికిత్స', cat: 'NICU & Clinical Care' },
+      { file: 'Baby Care.png', title_en: 'Baby Care', title_te: 'శిశు సంరక్షణ (Baby Care)', cat: 'NICU & Clinical Care' },
+      { file: 'Pharmacy.png', title_en: 'In-House Pharmacy', title_te: 'ఆసుపత్రి ఫార్మసీ', cat: 'Facilities & Building' },
+      { file: 'Waiting hall 1.png', title_en: 'Waiting Hall 1', title_te: 'వెయిటింగ్ హాల్ 1', cat: 'Facilities & Building' },
+      { file: 'Waiting Hall 2.png', title_en: 'Waiting Hall 2', title_te: 'వెయిటింగ్ హాల్ 2', cat: 'Facilities & Building' },
+      { file: 'Waiting Hall 3.png', title_en: 'Waiting Hall 3', title_te: 'వెయిటింగ్ హాల్ 3', cat: 'Facilities & Building' },
+      { file: 'O.P. File.png', title_en: 'O.P. File & Records', title_te: 'O.P. ఫైల్ & రికార్డులు', cat: 'Facilities & Building' },
+      { file: 'DR. Sneha Reddy.png', title_en: 'Dr. R.D.M. Sneha Reddy', title_te: 'డాక్టర్ R.D.M. స్నేహ రెడ్డి', cat: 'Doctors & Happy Moments' },
+      { file: 'Dr. Madhu Chaitanya.png', title_en: 'Dr. M. Madhu Chaitanya', title_te: 'డాక్టర్ M. మధు చైతన్య', cat: 'Doctors & Happy Moments' },
+      { file: 'Snap with Baby Parents 1.png', title_en: 'Snap with Baby & Parents 1', title_te: 'తల్లిదండ్రులు & శిశువుతో జ్ఞాపకం 1', cat: 'Doctors & Happy Moments' },
+      { file: 'Snap with Baby Parents 2.png', title_en: 'Snap with Baby & Parents 2', title_te: 'తల్లిదండ్రులు & శిశువుతో జ్ఞాపకం 2', cat: 'Doctors & Happy Moments' },
+      { file: 'Neokidz hospital logo.jpg', title_en: 'NEOKIDZ HOSPITAL Logo', title_te: 'నియోకిడ్జ్ హాస్పిటల్ లోగో', cat: 'Facilities & Building' }
     ];
 
     let activeGalleryCat = 'All';
+    let currentFilteredGallery = [...galleryItems];
+    let currentLightboxIdx = 0;
+
+    function getGalleryCategories() {
+      return [
+        { id: 'All', en: `All Photos (${galleryItems.length})`, te: `అన్ని ఫోటోలు (${galleryItems.length})` },
+        { id: 'Facilities & Building', en: 'Facilities & Building', te: 'ఆసుపత్రి భవనం & సదుపాయాలు' },
+        { id: 'NICU & Clinical Care', en: 'NICU & Clinical Care', te: 'NICU & వైద్య చికిత్సలు' },
+        { id: 'Doctors & Happy Moments', en: 'Doctors & Happy Moments', te: 'వైద్యులు & సంతోష క్షణాలు' }
+      ];
+    }
 
     function renderGalleryFilters() {
-      const cats = ['All', 'Infrastructure', 'Clinical & NICU', 'Doctors', 'Happy Moments', 'Brand'];
       const container = document.getElementById('gallery-filters');
-      container.innerHTML = cats.map(c => `
+      if (!container) return;
+      container.innerHTML = getGalleryCategories().map(c => `
         <button
-          onclick="setGalleryFilter('${c}')"
+          onclick="setGalleryFilter('${c.id}')"
           class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
-            activeGalleryCat === c
+            activeGalleryCat === c.id
               ? 'bg-brand-dark text-white shadow'
-              : 'bg-white text-slate-700 hover:bg-brand-light border border-purple-100'
+              : 'bg-white text-slate-700 hover:bg-brand-light border border-purple-200'
           }"
         >
-          ${c}
+          ${currentLang === 'en' ? c.en : c.te}
         </button>
       `).join('');
     }
@@ -1213,45 +1403,66 @@
 
     function renderGallery() {
       const grid = document.getElementById('gallery-grid');
-      const items = activeGalleryCat === 'All'
-        ? galleryItems
+      if (!grid) return;
+
+      currentFilteredGallery = activeGalleryCat === 'All'
+        ? [...galleryItems]
         : galleryItems.filter(i => i.cat === activeGalleryCat);
 
-      grid.innerHTML = items.map(item => `
-        <div
-          onclick="openLightbox('${item.file.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}', '${item.cat}')"
-          class="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-purple-100 shadow-sm hover:shadow-xl transition flex flex-col"
-        >
-          <div class="relative aspect-[4/3] bg-brand-light overflow-hidden">
-            <img
-              src="${encodeURI(item.file)}"
-              alt="${item.title}"
-              loading="lazy"
-              onerror="handleImageFallback(this, '${item.title.replace(/'/g, "\\'")}')"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-            />
-            <!-- Subtle Corner Watermark -->
-            <div class="watermark-pill absolute bottom-2 right-2 px-2 py-0.5 rounded-lg flex items-center gap-1">
-              <span class="text-[9px] font-bold text-white">NEOKIDZ HOSPITAL</span>
+      grid.innerHTML = currentFilteredGallery.map((item, idx) => {
+        const displayTitle = currentLang === 'en' ? item.title_en : item.title_te;
+        return `
+          <div
+            onclick="openLightboxByIndex(${idx})"
+            class="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-purple-200 shadow-sm hover:shadow-xl transition flex flex-col"
+          >
+            <div class="relative aspect-[4/3] min-h-[190px] bg-brand-light overflow-hidden">
+              <img
+                src="${encodeURI(item.file)}"
+                alt="${displayTitle}"
+                onerror="handleImageFallback(this, '${item.title_en.replace(/'/g, "\\'")}')"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              />
+              <!-- Corner Watermark Badge with Hospital Logo -->
+              <div class="watermark-pill absolute bottom-2 right-2 px-2 py-1 rounded-lg flex items-center gap-1.5 shadow">
+                <img
+                  src="Neokidz%20hospital%20logo.jpg"
+                  alt="Neokidz Logo"
+                  onerror="this.onerror=null;this.src='https://placehold.co/32x32/5B21B6/FFFFFF?text=NK';"
+                  class="w-4 h-4 rounded object-cover border border-purple-200 shrink-0"
+                />
+                <span class="text-[9px] font-bold text-white tracking-wide">NEOKIDZ HOSPITAL</span>
+              </div>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-2 bg-white">
+              <span class="text-xs sm:text-sm font-bold text-brand-deepest truncate">${displayTitle}</span>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-brand-light text-brand-primary shrink-0">${item.cat}</span>
             </div>
           </div>
-          <div class="p-3 flex items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-bold text-brand-deepest truncate">${item.title}</span>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-light text-brand-primary shrink-0">${item.cat}</span>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    function openLightbox(file, title, cat) {
+    function openLightboxByIndex(idx) {
+      if (!currentFilteredGallery.length) return;
+      currentLightboxIdx = (idx + currentFilteredGallery.length) % currentFilteredGallery.length;
+      const item = currentFilteredGallery[currentLightboxIdx];
+      const displayTitle = currentLang === 'en' ? item.title_en : item.title_te;
+
       const modal = document.getElementById('lightbox-modal');
       const img = document.getElementById('lightbox-img');
-      img.src = encodeURI(file);
-      img.alt = title;
-      img.onerror = function () { handleImageFallback(this, title); };
-      document.getElementById('lightbox-title').textContent = title;
-      document.getElementById('lightbox-cat').textContent = cat;
+      img.src = encodeURI(item.file);
+      img.alt = displayTitle;
+      img.onerror = function () { handleImageFallback(this, item.title_en); };
+
+      document.getElementById('lightbox-title').textContent = displayTitle;
+      document.getElementById('lightbox-cat').textContent = item.cat;
+      document.getElementById('lightbox-counter').textContent = `${currentLightboxIdx + 1} / ${currentFilteredGallery.length} (${item.file})`;
       modal.classList.remove('hidden');
+    }
+
+    function navigateLightbox(step) {
+      openLightboxByIndex(currentLightboxIdx + step);
     }
 
     function closeLightbox() {
@@ -1306,8 +1517,10 @@
     // =========================================================================
     // 9. INITIALIZATION ON WINDOW LOAD
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('current-year').textContent = new Date().getFullYear();
+    function initPage() {
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
       updateLiveClinicStatus();
       setInterval(updateLiveClinicStatus, 60000);
 
@@ -1323,6 +1536,21 @@
       renderGallery();
 
       renderFaqs();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPage);
+    } else {
+      initPage();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      }
     });
   </script>
 </body>
