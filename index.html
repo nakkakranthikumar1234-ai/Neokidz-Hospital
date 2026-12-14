@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neokidz Hospital – The Place Where Healing Starts | Tadepalligudem</title>
 <meta name="description" content="Neokidz Hospital, Ramarao Peta, Tadepalligudem. Paediatric, newborn and ENT care by Dr. R.D.M. Sneha Reddy and Dr. M. Madhu Chaitanya. Open 24x7 for emergencies.">
-<link rel="icon" href="images/Neokidz hospital logo.jpg">
+<link rel="icon" href="Neokidz%20hospital%20logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Serif+Telugu:wght@400;700&family=Abril+Fatface&display=swap" rel="stylesheet">
 <style>
@@ -156,7 +156,7 @@ footer{background:var(--deep);color:#d9c9f0;text-align:center;padding:20px 16px;
 <body>
 
 <nav aria-label="Main">
-  <a class="brand" href="#home"><img src="images/Neokidz hospital logo.jpg" alt="Neokidz Hospital logo"><span data-i="name"></span></a>
+  <a class="brand" href="#home"><img src="Neokidz%20hospital%20logo.jpg" alt="Neokidz Hospital logo"><span data-i="name"></span></a>
   <div class="links">
     <a href="#about" data-i="n_about"></a><a href="#services" data-i="n_services"></a><a href="#doctors" data-i="n_doctors"></a><a href="#gallery" data-i="n_gallery"></a><a href="#videos" data-i="n_videos"></a><a href="#faq" data-i="n_faq"></a><a href="#contact" data-i="n_contact"></a>
   </div>
@@ -185,7 +185,7 @@ footer{background:var(--deep);color:#d9c9f0;text-align:center;padding:20px 16px;
 
 <section class="about" id="about"><div class="wrap">
   <div><h2 data-i="a_h"></h2><p class="lead" style="margin-bottom:16px" data-i="a_p1"></p><p class="lead" data-i="a_p2"></p><a class="btn ghost" href="#services" data-i="a_btn"></a></div>
-  <div class="pic"><img src="images/Hospital Building.png" alt="Neokidz Hospital building" loading="lazy"></div>
+  <div class="pic"><img src="Hospital%20Building.png" alt="Neokidz Hospital building" loading="lazy"></div>
 </div></section>
 
 <section class="services" id="services"><div class="wrap">
@@ -196,8 +196,8 @@ footer{background:var(--deep);color:#d9c9f0;text-align:center;padding:20px 16px;
 <section id="doctors"><div class="wrap">
   <h2 data-i="d_h"></h2><p class="lead" data-i="d_p"></p>
   <div class="docs">
-    <article class="doc"><img src="images/DR. Sneha Reddy.png" alt="Dr. R.D.M. Sneha Reddy" loading="lazy"><div><h3>Dr. R.D.M. Sneha Reddy</h3><p class="q">MD Pediatrics, Fellow in Neonatology</p><small data-i="d1_role"></small><p data-i="d1_bio"></p></div></article>
-    <article class="doc"><img src="images/Dr. Madhu Chaitanya.png" alt="Dr. M. Madhu Chaitanya" loading="lazy"><div><h3>Dr. M. Madhu Chaitanya</h3><p class="q">MD Anaesthesia, DLO-ENT, Emergency Physician</p><small data-i="d2_role"></small><p data-i="d2_bio"></p></div></article>
+    <article class="doc"><img src="DR.%20Sneha%20Reddy.png" alt="Dr. R.D.M. Sneha Reddy" loading="lazy"><div><h3>Dr. R.D.M. Sneha Reddy</h3><p class="q">MD Pediatrics, Fellow in Neonatology</p><small data-i="d1_role"></small><p data-i="d1_bio"></p></div></article>
+    <article class="doc"><img src="Dr.%20Madhu%20Chaitanya.png" alt="Dr. M. Madhu Chaitanya" loading="lazy"><div><h3>Dr. M. Madhu Chaitanya</h3><p class="q">MD Anaesthesia, DLO-ENT, Emergency Physician</p><small data-i="d2_role"></small><p data-i="d2_bio"></p></div></article>
   </div>
 </div></section>
 
@@ -255,7 +255,7 @@ footer{background:var(--deep);color:#d9c9f0;text-align:center;padding:20px 16px;
 <div class="lb" id="lb"><button aria-label="Close">&times;</button><img alt=""></div>
 
 <script>
-const IMG='images/', VID='videos/';
+const IMG='', VID='';
 const T={
 en:{name:'Neokidz Hospital',n_about:'About',n_services:'Services',n_doctors:'Doctors',n_gallery:'Gallery',n_videos:'Videos',n_faq:'FAQs',n_contact:'Contact',book:'Book now',
 tagline:'The Place Where Healing Starts',namesub:'Caring for newborns, children and teens in Tadepalligudem, day and night.',
@@ -339,9 +339,9 @@ $('#gal').onclick=e=>{const f=e.target.closest('figure');if(!f)return;$('#lb img
 $('#lb').onclick=()=>$('#lb').classList.remove('on');
 addEventListener('keydown',e=>{if(e.key=='Escape')$('#lb').classList.remove('on')});
 
-// videos: 'Vedio 1.mp4' ... 'Vedio 7.mp4' in the /videos folder
-const NV=7;let vi=0;
-$('#vtrack').innerHTML=Array.from({length:NV},(_,i)=>`<div><video controls playsinline preload="metadata" src="${VID}Vedio%20${i+1}.mp4"></video></div>`).join('');
+// videos: same folder as index.html
+const VF=['Vedio 1.mp4','Vedio 2.mp4','Vedio 3.mp4','Vedio 4.mp4','Vedio 5.webm','Vedio 6.mp4','Vedio 7.mp4','Vedio 8.mp4'];const NV=VF.length;let vi=0;
+$('#vtrack').innerHTML=Array.from({length:NV},(_,i)=>`<div><video controls playsinline preload="metadata" src="${encodeURI(VID+VF[i])}"></video></div>`).join('');
 Array.from({length:NV},(_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Video '+(i+1));b.onclick=()=>goV(i);$('#vdots').appendChild(b)});
 function vtitle(){$('#vtitle').textContent=(lang=='en'?'Video ':'వీడియో ')+(vi+1)+' / '+NV}
 function goV(i){vi=(i+NV)%NV;document.querySelectorAll('#vtrack video').forEach(v=>v.pause());$('#vtrack').style.transform=`translateX(-${vi*100}%)`;$('#vdots').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k==vi));vtitle()}
