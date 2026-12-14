@@ -1,552 +1,1492 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neokidz Hospital – The Place Where Healing Starts | Tadepalligudem</title>
-<meta name="description" content="Neokidz Hospital, Ramarao Peta, Tadepalligudem. Paediatric, newborn and ENT care by Dr. R.D.M. Sneha Reddy and Dr. M. Madhu Chaitanya. Open 24x7 for emergencies.">
-<link rel="icon" href="Neokidz%20hospital%20logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Serif+Telugu:wght@400;700&family=Abril+Fatface&display=swap" rel="stylesheet">
-<style>
-:root{--beige:#EEE7F8;--cream:#FCFBFE;--green:#4A1F7A;--deep:#2E1250;--tan:#B497E0;--ink:#261a35;--line:rgba(74,31,122,.18);--r:18px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font-family:'DM Sans','Noto Sans Telugu',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:clamp(15px,1.05vw + 8px,17px);overflow-x:hidden}
-h1,h2,h3{font-family:'Fraunces','Noto Serif Telugu',serif;font-weight:500;color:var(--deep);line-height:1.15}
-img,video{max-width:100%;display:block}
-a{color:inherit}
-.wrap{width:min(1320px,100% - clamp(32px,5vw,80px));margin:0 auto}
-section{padding:clamp(56px,8vw,104px) 0}
-h2{font-size:clamp(28px,4.2vw,46px);margin-bottom:12px}
-.lead{max-width:60ch;color:#5a4b6e;margin-bottom:34px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:#fff;text-decoration:none;font-weight:500;cursor:pointer;font:inherit;font-weight:500;transition:background .2s,color .2s}
-.btn:hover{background:var(--deep)}
-.btn.ghost{background:transparent;color:var(--green)}.btn.ghost:hover{background:var(--green);color:#fff}
-:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
-
-/* navbar */
-nav{position:fixed;z-index:50;top:12px;left:50%;transform:translateX(-50%);width:min(1320px,100% - 24px);height:56px;display:flex;align-items:center;gap:14px;padding:0 10px 0 14px;border-radius:999px;background:rgba(251,248,242,.86);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 #fff inset,0 6px 24px rgba(74,31,122,.1)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Fraunces','Noto Serif Telugu',serif;font-weight:600;color:var(--deep);white-space:nowrap;font-size:clamp(14px,1.6vw,18px)}
-.brand img{height:36px;width:auto}
-.links{display:flex;gap:clamp(10px,1.8vw,24px);margin-left:auto;font-size:14px}
-.links a{text-decoration:none;padding:6px 2px;color:var(--ink)}.links a:hover{color:var(--green);text-decoration:underline;text-underline-offset:5px}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:auto}
-.links+.lang{margin-left:0}
-.lang button{border:0;background:transparent;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--green)}
-.lang button.on{background:var(--green);color:#fff}
-.navbook{padding:0 16px;min-height:38px;font-size:14px}
-@media(max-width:900px){.links{display:none}.navbook{display:none}}
-
-/* hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:92px 0 36px;background:linear-gradient(180deg,var(--beige),var(--cream))}.hero .wrap{width:min(1320px,100% - clamp(32px,5vw,80px))}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(24px,2.7vw,40px);margin:12px 0 14px;letter-spacing:-.01em}
-.bigname{position:relative;display:block;width:fit-content;max-width:100%;font-family:'Abril Fatface','Noto Serif Telugu',serif;font-weight:400;font-size:clamp(32px,4.3vw,62px);line-height:1.08;letter-spacing:-.005em;color:var(--green);padding-bottom:12px}
-.bigname::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:5px;background:var(--tan)}
-html[lang=te] .bigname{font-weight:700;font-size:clamp(28px,3.4vw,52px);line-height:1.25}
-.namesub{margin:12px 0 18px;font-size:clamp(15px,1.3vw,19px);color:#52426a;font-style:italic;max-width:none}
-.tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:500;font-size:14px}
-.hero p{max-width:46ch;color:#52426a;margin-bottom:26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.showwrap{justify-self:center;width:100%;text-align:center}
-.show{--h:min(calc(100svh - 190px),620px);position:relative;margin:0 auto;height:var(--h);width:calc(var(--h)/1.08);max-width:100%;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(46,18,80,.22)}
-.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1s}
-.show img.on{opacity:1}
-.scap{margin-top:10px;font-family:'Fraunces','Noto Serif Telugu',serif;color:var(--deep);font-size:15px}
-.dots{position:absolute;top:12px;right:12px;display:flex;gap:6px;padding:6px 9px;border-radius:99px;background:rgba(46,18,80,.45)}
-.dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.6);cursor:pointer;padding:0}
-.dots button.on{background:#fff;width:22px;border-radius:8px}
-@media(max-width:820px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr}.show{height:auto;width:100%;aspect-ratio:1/1.08}}
-
-/* quick strip */
-.strip{background:var(--green);color:#fff;padding:15px 0;overflow:hidden}
-.mq{overflow:hidden}
-.mt{display:flex;width:max-content;animation:mq 45s linear infinite}
-.mt:hover{animation-play-state:paused}
-.g{display:flex;flex-shrink:0;white-space:nowrap;font-weight:500;font-size:15px}
-.g span{padding:0 16px}.g .st{color:#d8c2f5;letter-spacing:.1em;padding:0 28px}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.mt{animation:none}.mq{overflow-x:auto}}
-.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;font-size:15px}
-.strip b{font-weight:600}
-
-/* about */
-.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
-.about .pic{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--beige)}
-.about .pic img{width:100%;height:100%;object-fit:cover}
-@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
-
-/* services */
-.services{background:var(--beige)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px}
-.card{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.card h3{font-size:19px;margin-bottom:12px}
-.card p{font-size:14.5px;color:#5a4b6e}
-.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px}.chips li{font-size:13px;padding:4px 11px;border-radius:99px;background:rgba(74,31,122,.08);border:1px solid var(--line)}.card.em .chips li{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
-.card.em{background:var(--green);color:#fff;border-color:var(--green)}.card.em h3{color:#fff}.card.em p{color:#e6dcf5}
-
-/* doctors */
-.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
-.doc{display:grid;grid-template-columns:minmax(120px,38%) 1fr;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.doc img{width:100%;height:100%;min-height:260px;object-fit:cover;object-position:center 20%}
-.doc div{padding:22px}
-.doc h3{font-size:24px}
-.doc .q{color:var(--green);font-weight:500;font-size:14.5px;margin:6px 0}
-.doc small{display:block;color:#6b5a82;margin-bottom:10px}
-.doc p{font-size:14.5px}
-@media(max-width:520px){.doc{grid-template-columns:1fr}.doc img{height:300px}}
-
-/* gallery */
-.gallery{background:var(--beige)}
-.gal{columns:3 260px;column-gap:14px}
-.gal figure{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;background:#fff}
-.gal img{width:100%;height:auto;transition:transform .4s}
-.gal figure:hover img{transform:scale(1.03)}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;color:#fff;font-size:13.5px;background:linear-gradient(transparent,rgba(46,18,80,.8))}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(30,12,52,.92);display:none;align-items:center;justify-content:center;padding:20px}
-.lb.on{display:flex}.lb img{max-height:90vh;max-width:94vw;object-fit:contain;border-radius:8px}
-.lb button{position:absolute;top:14px;right:18px;font-size:34px;color:#fff;background:none;border:0;cursor:pointer}
-
-/* videos */
-.vwrap{--vh:min(72svh,700px);position:relative;max-width:900px;margin:0 auto}
-.vview{overflow:hidden}
-.vtrack{display:flex;transition:transform .5s cubic-bezier(.22,.8,.2,1)}
-.vtrack>div{min-width:100%;display:flex;justify-content:center;align-items:center}
-.vtrack video{height:var(--vh);width:auto;max-width:100%;aspect-ratio:9/16;background:#000;object-fit:contain;border-radius:var(--r);box-shadow:0 20px 50px rgba(46,18,80,.2)}.vtrack video.land{width:100%;height:auto}
-.vnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
-.vnav button.ar{width:44px;height:44px;border-radius:50%;border:1px solid var(--green);background:#fff;color:var(--green);font-size:20px;cursor:pointer}
-.vnav button.ar:hover{background:var(--green);color:#fff}
-.vdots{display:flex;gap:8px}.vdots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(74,31,122,.25);cursor:pointer;padding:0}
-.vdots button.on{background:var(--green);width:26px;border-radius:10px}
-.vtitle{text-align:center;margin-top:10px;color:#5a4b6e;font-size:14px}
-
-/* faq */
-.faq details{border-bottom:1px solid var(--line);padding:6px 0;max-width:820px}
-.faq summary{cursor:pointer;list-style:none;padding:14px 32px 14px 0;font-weight:500;font-size:17px;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';position:absolute;right:4px;top:10px;font-size:26px;color:var(--green);transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 0 16px;color:#5a4b6e;max-width:68ch}
-
-/* contact */
-.contact{background:var(--green);color:#fff}
-.contact h2,.contact h3{color:#fff}
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px)}
-.cgrid ul{list-style:none;display:grid;gap:14px;margin:18px 0}
-.cgrid li small{display:block;color:#d9c9f0}
-.cgrid a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
-table{border-collapse:collapse;width:100%;max-width:420px;margin:8px 0 22px}
-td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:15px}td:last-child{text-align:right}
-.map{border-radius:var(--r);overflow:hidden;min-height:260px;margin-top:18px}
-.map iframe{width:100%;height:100%;min-height:260px;border:0;display:block}
-form{background:var(--cream);color:var(--ink);padding:clamp(20px,3vw,30px);border-radius:var(--r);display:grid;gap:12px}
-form h3{color:var(--deep)}
-input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
-textarea{min-height:90px;resize:vertical}
-.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.soc a{border:1px solid rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.5);padding:8px 16px;border-radius:999px;font-size:14px}
-@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
-footer{background:var(--deep);color:#d9c9f0;text-align:center;padding:20px 16px;font-size:13.5px}
-.wa{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.wa svg{width:30px;height:30px;fill:#fff}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-
-/* ===== Fernandez-style additions ===== */
-.topbar{background:var(--deep);color:#e9dcff;font-size:13px;display:flex;justify-content:center;align-items:center;gap:6px 26px;flex-wrap:wrap;padding:8px 14px;position:relative;z-index:40}
-.topbar a{text-decoration:none;font-weight:600;color:#fff}.topbar b{font-weight:500;color:#cdb4f0}
-@media(max-width:640px){.topbar .hs{display:none}}
-nav{top:52px}.hero{padding-top:140px}
-.wm{position:relative}
-.wm::after{content:'';position:absolute;top:10px;left:10px;width:50px;height:50px;border-radius:14px;background:#fff url(Neokidz%20hospital%20logo.jpg) center/contain no-repeat;opacity:.82;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.2);pointer-events:none}
-.show img.on{animation:kb 9s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
-.tag{background:linear-gradient(100deg,#fff 35%,#efe3ff 50%,#fff 65%) 0 0/250% 100%;animation:shine 4s linear infinite}
-@keyframes shine{to{background-position:-150% 0}}
-.wa{animation:pulse 2.2s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}80%,100%{box-shadow:0 0 0 20px rgba(37,211,102,0)}}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
-.bkbar{position:relative;z-index:5;margin:-34px auto 0;width:min(1100px,100% - 32px);background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(46,18,80,.18);padding:18px 20px;display:grid;grid-template-columns:auto 1.2fr 1fr 1fr auto;gap:12px;align-items:center}
-.bkbar h3{font-size:20px;white-space:nowrap}
-.bkbar select,.bkbar input{height:46px}
-select{width:100%;padding:0 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
-@media(max-width:900px){.bkbar{grid-template-columns:1fr 1fr}.bkbar h3,.bkbar .btn{grid-column:1/-1}}
-.pm{overflow:hidden;padding:30px 0 0}
-.pm ul{list-style:none;display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite}
-.pm:hover ul{animation-play-state:paused}
-.pm li{width:260px;height:180px;border-radius:16px;overflow:hidden;flex-shrink:0;background:var(--beige)}
-.pm li img{width:100%;height:100%;object-fit:cover}
-.promo{padding:clamp(36px,5vw,64px) 0 0}
-.pslides{position:relative;border-radius:26px;overflow:hidden;min-height:340px;background:var(--deep);box-shadow:0 20px 50px rgba(46,18,80,.2)}
-.ps{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s;color:#fff;background:linear-gradient(110deg,var(--deep),var(--green))}
-.ps.on{opacity:1;visibility:visible}
-.ps .tx{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:12px;align-items:flex-start}
-.ps h3{color:#fff;font-size:clamp(24px,3.4vw,42px)}.ps p{color:#e6dcf5;max-width:42ch}
-.ps .im{overflow:hidden}.ps .im img{width:100%;height:100%;object-fit:cover}
-.ps.on .im img{animation:kb 8s ease-in-out infinite alternate}
-.ps .btn{background:#fff;color:var(--deep);border-color:#fff}
-.pdots{position:absolute;left:0;right:0;bottom:14px;display:flex;gap:8px;justify-content:center;z-index:4}
-.pdots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.5);cursor:pointer;padding:0}.pdots button.on{background:#fff;width:26px;border-radius:9px}
-@media(max-width:760px){.pslides{min-height:520px}.ps{grid-template-columns:1fr;grid-template-rows:1fr 190px}.ps .im{order:2}}
-.why{background:var(--beige)}
-.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
-.wc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .3s,box-shadow .3s}
-.wc:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(46,18,80,.14)}
-.wc i{font-style:normal;font-size:30px;display:block;margin-bottom:10px;animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px)}}
-.wc h3{font-size:19px;margin-bottom:6px}.wc p{font-size:14.5px;color:#5a4b6e}
-.dc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
-.dc a{display:block;text-decoration:none;background:var(--green);color:#fff;border-radius:var(--r);padding:22px;transition:transform .3s,background .3s}
-.dc a:hover{transform:translateY(-5px);background:var(--deep)}
-.dc small{display:block;color:#d9c9f0}.dc b{font-size:22px;font-family:'Fraunces',serif;font-weight:500}
-.hp .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
-.rate{background:var(--beige);border-radius:26px;padding:clamp(24px,4vw,44px);text-align:center}
-.rate .n{font-family:'Abril Fatface',serif;font-size:clamp(60px,9vw,104px);color:var(--green);line-height:1}
-.stars{color:#f5a623;font-size:30px;letter-spacing:4px;margin:6px 0}
-.rate p{color:#5a4b6e;margin:6px 0 18px}
-.pslide{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(46,18,80,.18)}
-.pslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
-.pslide img.on{opacity:1;animation:kb 8s ease-in-out infinite alternate}
-@media(max-width:820px){.hp .wrap{grid-template-columns:1fr}}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.tip{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s}
-.tip:hover{transform:translateY(-5px)}
-.tip img{width:100%;height:190px;object-fit:cover}
-.tip div{padding:20px}.tip h3{font-size:20px;margin-bottom:8px}.tip p{font-size:14.5px;color:#5a4b6e;margin-bottom:8px}
-.tip small{color:var(--green);font-weight:600}
-.foot{background:var(--deep);color:#d9c9f0;padding:48px 0 20px}
-.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;font-size:14.5px}
-.fg h4{color:#fff;font-family:'Fraunces',serif;font-weight:500;margin-bottom:10px;font-size:17px}
-.fg a{display:block;text-decoration:none;padding:3px 0}.fg a:hover{text-decoration:underline}
-.fg img{height:48px;width:auto;background:#fff;border-radius:10px;padding:4px;margin-bottom:10px}
-.fb{text-align:center;margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:13.5px}
-@media(max-width:760px){.fg{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation:none!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEOKIDZ HOSPITAL | The Place Where Healing Start — Tadepalligudem</title>
+  <meta name="description" content="NEOKIDZ HOSPITAL, Tadepalligudem — 24/7 Pediatric, Neonatology (NICU), ENT & Emergency Care by Dr. R.D.M. Sneha Reddy & Dr. M. Madhu Chaitanya." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              lightest: '#FAF5FF',
+              light: '#F3E8FF',
+              soft: '#EDE9FE',
+              accent: '#7C3AED',
+              primary: '#5B21B6',
+              dark: '#4C1D95',
+              deepest: '#3B0764',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Telugu', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+    }
+    .glass-purple {
+      background: rgba(59, 7, 100, 0.85);
+      backdrop-filter: blur(10px);
+    }
+    .watermark-pill {
+      background: rgba(59, 7, 100, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(243, 232, 255, 0.35);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3E8FF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7C3AED;
+      border-radius: 9999px;
+    }
+  </style>
 </head>
-<body>
-<div class="topbar"><span><b data-i="tb_em"></b> <a href="tel:+917013037907">7013037907</a></span><span><b data-i="tb_ap"></b> <a href="tel:+917013037907">7013037907</a></span><span class="hs"><b data-i="tb_loc"></b></span></div>
+<body class="bg-brand-lightest text-slate-800 antialiased selection:bg-brand-primary selection:text-white">
 
-<nav aria-label="Main">
-  <a class="brand" href="#home"><img src="Neokidz%20hospital%20logo.jpg" alt="Neokidz Hospital logo"><span data-i="name"></span></a>
-  <div class="links">
-    <a href="#about" data-i="n_about"></a><a href="#services" data-i="n_services"></a><a href="#doctors" data-i="n_doctors"></a><a href="#gallery" data-i="n_gallery"></a><a href="#videos" data-i="n_videos"></a><a href="#tips" data-i="n_tips"></a><a href="#faq" data-i="n_faq"></a><a href="#contact" data-i="n_contact"></a>
-  </div>
-  <a class="btn navbook" href="#contact" data-i="book"></a>
-  <div class="lang" role="group" aria-label="Language"><button id="l-en" class="on" data-l="en">English</button><button id="l-te" data-l="te">తెలుగు</button></div>
-</nav>
-
-<header class="hero" id="home">
-  <div class="wrap">
-    <div>
-      <div class="bigname" data-i="name"></div>
-      <p class="namesub" data-i="namesub"></p>
-      <span class="tag" data-i="tagline"></span>
-      <h1 data-i="h1"></h1>
-      <p data-i="sub"></p>
-      <div class="cta">
-        <a class="btn" href="#contact" data-i="book2"></a>
-        <a class="btn ghost" href="tel:+917013037907" data-i="call"></a>
+  <!-- Top Utility Bar -->
+  <div class="bg-brand-deepest text-brand-light text-xs sm:text-sm py-2 px-3 sm:px-6 border-b border-purple-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-white">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="emergency247">24/7 Neonatal & Pediatric Emergency</span>
+        </span>
+        <span class="hidden md:inline text-purple-300">|</span>
+        <span class="hidden md:inline text-purple-200" data-i18n="topLocation">Ramarao Peta, Tadepalligudem, AP 534101</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="tel:+917013037907" class="hover:text-white font-medium inline-flex items-center gap-1">
+          <span>📞</span> <span>+91 7013037907</span>
+        </a>
+        <span class="text-purple-400">|</span>
+        <a href="https://wa.me/917013037907" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:text-emerald-200 font-semibold inline-flex items-center gap-1">
+          <span>💬</span> <span data-i18n="whatsappUs">WhatsApp</span>
+        </a>
       </div>
     </div>
-    <div class="showwrap"><div class="show wm" id="show" aria-roledescription="carousel" aria-label="Hospital and doctors"><div class="dots" id="sdots"></div></div><p class="scap" id="scap"></p></div>
   </div>
-</header>
 
-<form class="bkbar" id="bkbar">
-  <h3 data-i="bk_h"></h3>
-  <select id="bd" aria-label="Doctor"><option data-i="bk_any" value="any"></option><option>Dr. R.D.M. Sneha Reddy</option><option>Dr. M. Madhu Chaitanya</option></select>
-  <input id="bn" required data-ph="fm_n" autocomplete="name">
-  <input id="bp" required type="tel" data-ph="fm_p" inputmode="tel" autocomplete="tel">
-  <button class="btn" type="submit" data-i="bk_h"></button>
-</form>
+  <!-- Sticky Header with Top-Right English / Telugu Toggle -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-purple-100">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Logo & Name -->
+      <a href="#home" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <img
+          src="Neokidz hospital logo.jpg"
+          alt="NEOKIDZ HOSPITAL Logo"
+          onerror="this.onerror=null;this.src='https://placehold.co/96x96/4C1D95/FFFFFF?text=NK';"
+          class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border-2 border-brand-primary shadow-sm shrink-0"
+        />
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-brand-deepest truncate">
+            NEOKIDZ HOSPITAL
+          </h1>
+          <p class="text-[11px] sm:text-xs font-medium text-brand-primary truncate" data-i18n="tagline">
+            The Place Where Healing Start
+          </p>
+        </div>
+      </a>
 
-<div class="strip" aria-label="Timings and emergency number"><div class="mq"><div class="mt" id="mt"></div></div></div>
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-700">
+        <a href="#slideshow" class="hover:text-brand-primary transition" data-i18n="navTour">Facility Tour</a>
+        <a href="#doctors" class="hover:text-brand-primary transition" data-i18n="navDoctors">Doctors</a>
+        <a href="#services" class="hover:text-brand-primary transition" data-i18n="navServices">Services</a>
+        <a href="#videos" class="hover:text-brand-primary transition" data-i18n="navVideos">Our vedio</a>
+        <a href="#gallery" class="hover:text-brand-primary transition" data-i18n="navGallery">Gallery</a>
+        <a href="#reviews" class="hover:text-brand-primary transition" data-i18n="navReviews">Reviews</a>
+        <a href="#faqs" class="hover:text-brand-primary transition" data-i18n="navFaqs">FAQs</a>
+        <a href="#contact" class="hover:text-brand-primary transition" data-i18n="navContact">Contact</a>
+      </nav>
 
-<div class="pm" aria-hidden="true"><ul id="pm"></ul></div>
+      <!-- Top-Right Language Switcher & Mobile Menu Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div role="group" aria-label="Language Switcher" class="inline-flex items-center bg-brand-light p-1 rounded-xl border border-purple-200 shadow-inner">
+          <button
+            id="btn-en"
+            onclick="setLanguage('en')"
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-brand-dark text-white shadow-sm"
+          >
+            English
+          </button>
+          <button
+            id="btn-te"
+            onclick="setLanguage('te')"
+            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-brand-dark hover:bg-purple-200/70"
+          >
+            తెలుగు
+          </button>
+        </div>
 
-<section class="promo"><div class="wrap"><div class="pslides" id="promo"></div></div></section>
-
-<section class="about" id="about"><div class="wrap">
-  <div><h2 data-i="a_h"></h2><p class="lead" style="margin-bottom:16px" data-i="a_p1"></p><p class="lead" data-i="a_p2"></p><a class="btn ghost" href="#services" data-i="a_btn"></a></div>
-  <div class="pic"><img src="Hospital%20Building.png" alt="Neokidz Hospital building" loading="lazy"></div>
-</div></section>
-
-<section class="why"><div class="wrap">
-  <h2 data-i="w_h"></h2><p class="lead" data-i="w_p"></p>
-  <div class="wgrid">
-    <div class="wc"><i>👩‍⚕️</i><h3 data-i="w1t"></h3><p data-i="w1s"></p></div>
-    <div class="wc"><i>🚨</i><h3 data-i="w2t"></h3><p data-i="w2s"></p></div>
-    <div class="wc"><i>👶</i><h3 data-i="w3t"></h3><p data-i="w3s"></p></div>
-    <div class="wc"><i>🏥</i><h3 data-i="w4t"></h3><p data-i="w4s"></p></div>
-  </div>
-</div></section>
-
-<section class="services" id="services"><div class="wrap">
-  <h2 data-i="s_h"></h2><p class="lead" data-i="s_p"></p>
-  <div class="grid" id="sgrid"></div>
-</div></section>
-
-<section style="padding-bottom:0"><div class="wrap">
-  <h2 data-i="dc_h"></h2><p class="lead" data-i="dc_p"></p>
-  <div class="dc">
-    <a href="tel:+917013037907"><small data-i="dc1"></small><b>7013037907</b></a>
-    <a href="tel:+917013037907"><small data-i="dc2"></small><b>7013037907</b></a>
-    <a href="https://wa.me/917013037907" target="_blank" rel="noopener"><small data-i="dc3"></small><b>7013037907</b></a>
-  </div>
-</div></section>
-
-<section id="doctors"><div class="wrap">
-  <h2 data-i="d_h"></h2><p class="lead" data-i="d_p"></p>
-  <div class="docs">
-    <article class="doc"><img src="DR.%20Sneha%20Reddy.png" alt="Dr. R.D.M. Sneha Reddy" loading="lazy"><div><h3>Dr. R.D.M. Sneha Reddy</h3><p class="q">MD Pediatrics, Fellow in Neonatology</p><small data-i="d1_role"></small><p data-i="d1_bio"></p></div></article>
-    <article class="doc"><img src="Dr.%20Madhu%20Chaitanya.png" alt="Dr. M. Madhu Chaitanya" loading="lazy"><div><h3>Dr. M. Madhu Chaitanya</h3><p class="q">MD Anaesthesia, DLO-ENT, Emergency Physician</p><small data-i="d2_role"></small><p data-i="d2_bio"></p></div></article>
-  </div>
-</div></section>
-
-<section class="gallery" id="gallery"><div class="wrap">
-  <h2 data-i="g_h"></h2><p class="lead" data-i="g_p"></p>
-  <div class="gal" id="gal"></div>
-</div></section>
-
-<section id="videos"><div class="wrap">
-  <h2 style="text-align:center" data-i="v_h"></h2><p class="lead" style="margin:0 auto 30px;text-align:center" data-i="v_p"></p>
-  <div class="vwrap">
-    <div class="vview"><div class="vtrack" id="vtrack"></div></div>
-    <div class="vnav"><button class="ar" id="vprev" aria-label="Previous video">&#8249;</button><div class="vdots" id="vdots"></div><button class="ar" id="vnext" aria-label="Next video">&#8250;</button></div>
-    <p class="vtitle" id="vtitle"></p>
-  </div>
-</div></section>
-
-<section class="hp" id="reviews"><div class="wrap">
-  <div class="rate">
-    <h2 data-i="h_h"></h2>
-    <div class="n">4.9</div><div class="stars" aria-label="4.9 out of 5">★★★★★</div>
-    <p data-i="h_cnt"></p>
-    <a class="btn" href="https://share.google/XGRjxNVNVrFc1TYhS" target="_blank" rel="noopener" data-i="h_btn"></a>
-  </div>
-  <div class="pslide wm" id="ps2"></div>
-</div></section>
-
-<section class="gallery" id="tips"><div class="wrap">
-  <h2 data-i="tp_h"></h2><p class="lead" data-i="tp_p"></p>
-  <div class="tgrid">
-    <article class="tip"><img src="Treatment%20for%20Neonatal%20Jaundice.png" alt="" loading="lazy"><div><h3 data-i="t1t"></h3><p data-i="t1s"></p><small data-i="tpn"></small></div></article>
-    <article class="tip"><img src="Snap%20with%20Baby%20Parents%201.png" alt="" loading="lazy"><div><h3 data-i="t2t"></h3><p data-i="t2s"></p><small data-i="tpn"></small></div></article>
-    <article class="tip"><img src="Baby%20Care.png" alt="" loading="lazy"><div><h3 data-i="t3t"></h3><p data-i="t3s"></p><small data-i="tpn"></small></div></article>
-  </div>
-</div></section>
-
-<section class="faq" id="faq" style="background:var(--beige)"><div class="wrap">
-  <h2 data-i="f_h"></h2><p class="lead" data-i="f_p"></p>
-  <div id="faqs"></div>
-</div></section>
-
-<section class="contact" id="contact"><div class="wrap cgrid">
-  <div>
-    <h2 data-i="c_h"></h2>
-    <ul>
-      <li><small data-i="c_addr"></small>1B, Ramarao Peta, Revenue Ward 13, H.No. 2-2-4/1A, Kokavari Street, behind SBI E-Corner, beside Subbaraju garu hospital, Tadepalligudem – 534101, Andhra Pradesh</li>
-      <li><small data-i="c_phone"></small><a href="tel:+917013037907">7013037907</a></li>
-          </ul>
-    <h3 data-i="c_time"></h3>
-    <table><tr><td data-i="t1"></td><td>9 AM – 2 PM, 6 PM – 8 PM</td></tr><tr><td data-i="t2"></td><td>11 AM – 1 PM</td></tr><tr><td data-i="t3"></td><td data-i="t3v"></td></tr></table>
-    <div class="soc">
-      <a href="https://www.instagram.com/neokidz_hospital/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/NeoKidzhospital/" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://share.google/XGRjxNVNVrFc1TYhS" target="_blank" rel="noopener" data-i="reviews"></a>
-      <a href="https://share.google/XGRjxNVNVrFc1TYhS" target="_blank" rel="noopener" data-i="directions"></a>
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle Navigation Menu"
+          class="lg:hidden p-2.5 rounded-xl bg-brand-light text-brand-dark hover:bg-purple-200 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
-    <div class="map"><iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=Neokidz+Hospital+Ramarao+Peta+Tadepalligudem&amp;output=embed"></iframe></div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-purple-100 px-4 py-3 space-y-2 shadow-lg">
+      <div class="grid grid-cols-2 gap-2 text-sm font-semibold text-brand-deepest">
+        <a href="#slideshow" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-brand-lightest hover:bg-brand-light" data-i18n="navTour">Facility Tour</a>
+        <a href="#doctors" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-brand-lightest hover:bg-brand-light" data-i18n="navDoctors">Doctors</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-brand-lightest hover:bg-brand-light" data-i18n="navServices">Services</a>
+        <a href="#videos" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-brand-lightest hover:bg-brand-light" data-i18n="navVideos">Our vedio</a>
+        <a href="#gallery" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-brand-lightest hover:bg-brand-light" data-i18n="navGallery">Gallery</a>
+        <a href="#reviews" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-brand-lightest hover:bg-brand-light" data-i18n="navReviews">Reviews</a>
+        <a href="#faqs" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-brand-lightest hover:bg-brand-light" data-i18n="navFaqs">FAQs</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-brand-lightest hover:bg-brand-light" data-i18n="navContact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-brand-deepest via-brand-dark to-brand-primary text-white">
+    <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#F3E8FF 1px, transparent 1px); background-size: 24px 24px;"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-purple-300/30 text-xs sm:text-sm font-semibold text-brand-light">
+              🏥 <span data-i18n="heroBadge">Tadepalligudem's Dedicated Pediatric, NICU & ENT Center</span>
+            </span>
+            <span id="live-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-300/40 text-emerald-200 text-xs font-bold">
+              ● Checking OP Status...
+            </span>
+          </div>
+
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            NEOKIDZ HOSPITAL
+            <span class="block text-xl sm:text-2xl font-semibold text-purple-200 mt-2" data-i18n="tagline">
+              The Place Where Healing Start
+            </span>
+          </h2>
+
+          <p class="text-purple-100 text-sm sm:text-base leading-relaxed max-w-2xl" data-i18n="heroDesc">
+            Compassionate 24/7 Neonatal Intensive Care (NICU), Pediatric Care, Pediatric & Adult ENT, Endoscopy, Hearing Aid Solutions, and Emergency Services in the heart of Tadepalligudem.
+          </p>
+
+          <!-- OP Timings Card -->
+          <div class="bg-white/10 backdrop-blur-sm border border-purple-300/25 rounded-2xl p-4 space-y-1.5 max-w-xl">
+            <div class="text-xs uppercase tracking-wider font-bold text-purple-200" data-i18n="opTimingsTitle">Consultation Timings & Emergency</div>
+            <p class="text-sm sm:text-base font-semibold text-white" data-i18n="opTimingsMonSat">
+              Mon – Sat: Morning 9:00 AM – 2:00 PM & Evening 6:00 PM – 8:00 PM
+            </p>
+            <p class="text-sm font-medium text-purple-100" data-i18n="opTimingsSun">
+              Sunday: 11:00 AM – 1:00 PM | Emergency & NICU: Open 24x7
+            </p>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="https://wa.me/917013037907?text=Hello%20NEOKIDZ%20HOSPITAL,%20I%20would%20like%20to%20book%20an%20appointment."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-950/30 transition"
+            >
+              <span>💬</span>
+              <span data-i18n="bookWhatsapp">Book on WhatsApp (7013037907)</span>
+            </a>
+            <a
+              href="tel:+917013037907"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white text-brand-deepest hover:bg-brand-light font-bold text-sm sm:text-base shadow-lg transition"
+            >
+              <span>📞</span>
+              <span data-i18n="callNow">Call 7013037907</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Watermarked Facility Slideshow -->
+        <div id="slideshow" class="lg:col-span-5">
+          <div class="bg-white/10 p-2.5 sm:p-3 rounded-3xl border border-purple-300/30 shadow-2xl">
+            <div class="relative rounded-2xl overflow-hidden bg-brand-deepest aspect-[4/3]">
+              <img
+                id="hero-slide-img"
+                src="Hospital Building.png"
+                alt="NEOKIDZ HOSPITAL Facility"
+                onerror="handleImageFallback(this, 'Hospital Building')"
+                class="w-full h-full object-cover transition-opacity duration-500"
+              />
+
+              <!-- Watermark Overlay on Every Slide -->
+              <div class="watermark-pill absolute bottom-3 right-3 px-2.5 py-1.5 rounded-xl flex items-center gap-2 shadow-lg max-w-[85%]">
+                <img
+                  src="Neokidz hospital logo.jpg"
+                  alt="Neokidz Watermark Logo"
+                  onerror="this.onerror=null;this.src='https://placehold.co/48x48/5B21B6/FFFFFF?text=NK';"
+                  class="w-6 h-6 rounded-md object-cover border border-purple-200 shrink-0"
+                />
+                <span class="text-[10px] sm:text-xs font-bold text-white tracking-wide truncate">
+                  NEOKIDZ HOSPITAL, Tadepalligudem
+                </span>
+              </div>
+
+              <!-- Slide Caption Pill Top-Left -->
+              <div class="absolute top-3 left-3 bg-brand-deepest/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full border border-purple-300/30">
+                <span id="hero-slide-caption">Hospital Building</span>
+              </div>
+
+              <!-- Prev / Next Controls -->
+              <button
+                onclick="changeHeroSlide(-1)"
+                aria-label="Previous Slide"
+                class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-brand-deepest font-bold flex items-center justify-center shadow-md transition"
+              >
+                ‹
+              </button>
+              <button
+                onclick="changeHeroSlide(1)"
+                aria-label="Next Slide"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-brand-deepest font-bold flex items-center justify-center shadow-md transition"
+              >
+                ›
+              </button>
+            </div>
+
+            <!-- Slide Counter & Dots -->
+            <div class="flex items-center justify-between px-2 pt-2.5 text-xs text-purple-100">
+              <span id="hero-slide-counter" class="font-semibold">1 / 15</span>
+              <div id="hero-slide-dots" class="flex items-center gap-1 flex-wrap justify-end"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Highlights Strip (Strictly Real Numbers Only) -->
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white/10 backdrop-blur-sm border border-purple-300/25 rounded-2xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-300">4.9 ★</div>
+          <div class="text-xs sm:text-sm font-semibold text-white mt-1" data-i18n="statRating">Google Rating (294 Reviews)</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm border border-purple-300/25 rounded-2xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-white">19</div>
+          <div class="text-xs sm:text-sm font-semibold text-purple-100 mt-1" data-i18n="statBeds">Dedicated Hospital Beds</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm border border-purple-300/25 rounded-2xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-300">24 × 7</div>
+          <div class="text-xs sm:text-sm font-semibold text-purple-100 mt-1" data-i18n="statEmergency">NICU & Pediatric Emergency</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm border border-purple-300/25 rounded-2xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-purple-200">10+ Yrs</div>
+          <div class="text-xs sm:text-sm font-semibold text-purple-100 mt-1" data-i18n="statExp">Pediatric & NICU Expertise</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors Section -->
+  <section id="doctors" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-brand-light text-brand-primary text-xs font-bold uppercase tracking-wider" data-i18n="doctorsBadge">
+        Specialist Medical Team
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-deepest mt-2" data-i18n="doctorsTitle">
+        Meet Our Doctors
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-2" data-i18n="doctorsSubtitle">
+        Dedicated specialists providing evidence-based neonatal, pediatric, ENT, and emergency care in English & Telugu.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+      <!-- Doctor 1: Dr. R.D.M. Sneha Reddy -->
+      <article class="bg-white rounded-3xl border border-purple-100 shadow-md hover:shadow-xl transition overflow-hidden flex flex-col sm:flex-row">
+        <div class="sm:w-2/5 bg-brand-light relative shrink-0">
+          <img
+            src="DR. Sneha Reddy.png"
+            alt="Dr. R.D.M. Sneha Reddy"
+            onerror="handleImageFallback(this, 'Dr. R.D.M. Sneha Reddy')"
+            class="w-full h-64 sm:h-full object-cover object-top"
+          />
+          <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-brand-deepest/90 text-white text-xs font-bold">
+            10+ Years Exp.
+          </span>
+        </div>
+        <div class="p-6 sm:w-3/5 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="inline-block px-2.5 py-1 rounded-lg bg-brand-soft text-brand-primary text-xs font-bold mb-2" data-i18n="doc1Role">
+              Consultant Pediatrician & Neonatologist
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-brand-deepest">
+              Dr. R.D.M. Sneha Reddy
+            </h3>
+            <p class="text-sm font-bold text-brand-primary mt-1">
+              MD Pediatrics, Fellow in Neonatology
+            </p>
+            <p class="text-sm text-slate-600 leading-relaxed mt-3" data-i18n="doc1Bio">
+              Senior Pediatrician and Neonatologist with over 10 years of clinical expertise in Newborn Intensive Care (NICU), neuro-development of premature babies, neonatal jaundice management, childhood & adolescent vaccinations, growth monitoring, and holistic pediatric wellness.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-purple-100 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-500" data-i18n="langSpoken">Languages: English, తెలుగు</span>
+            <a
+              href="https://wa.me/917013037907?text=Hello,%20I%20want%20to%20book%20an%20appointment%20with%20Dr.%20R.D.M.%20Sneha%20Reddy."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-xs font-bold transition"
+              data-i18n="bookConsult"
+            >
+              Book Consultation
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Doctor 2: Dr. M. Madhu Chaitanya -->
+      <article class="bg-white rounded-3xl border border-purple-100 shadow-md hover:shadow-xl transition overflow-hidden flex flex-col sm:flex-row">
+        <div class="sm:w-2/5 bg-brand-light relative shrink-0">
+          <img
+            src="Dr. Madhu Chaitanya.png"
+            alt="Dr. M. Madhu Chaitanya"
+            onerror="handleImageFallback(this, 'Dr. M. Madhu Chaitanya')"
+            class="w-full h-64 sm:h-full object-cover object-top"
+          />
+          <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-brand-deepest/90 text-white text-xs font-bold">
+            6–7 Years Exp.
+          </span>
+        </div>
+        <div class="p-6 sm:w-3/5 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="inline-block px-2.5 py-1 rounded-lg bg-brand-soft text-brand-primary text-xs font-bold mb-2" data-i18n="doc2Role">
+              ENT Specialist, Anaesthesiologist & Emergency Physician
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-brand-deepest">
+              Dr. M. Madhu Chaitanya
+            </h3>
+            <p class="text-sm font-bold text-brand-primary mt-1">
+              MD Anaesthesia, DLO-ENT, Emergency Physician
+            </p>
+            <p class="text-sm text-slate-600 leading-relaxed mt-3" data-i18n="doc2Bio">
+              Experienced ENT (Otolaryngology) Specialist, Anaesthesiologist, and Emergency Physician with 6–7 years of hospital expertise in pediatric & adult ENT care, ear & video endoscopy, adeno-tonsillectomy, digital hearing aid fitting, painless surgical anaesthesia, and 24/7 critical care emergencies.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-purple-100 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-500" data-i18n="langSpoken">Languages: English, తెలుగు</span>
+            <a
+              href="https://wa.me/917013037907?text=Hello,%20I%20want%20to%20book%20an%20appointment%20with%20Dr.%20M.%20Madhu%20Chaitanya."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-xs font-bold transition"
+              data-i18n="bookConsult"
+            >
+              Book Consultation
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Comprehensive Services, Treatments, Surgery & Facilities Section -->
+  <section id="services" class="bg-white border-y border-purple-100 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-light text-brand-primary text-xs font-bold uppercase tracking-wider" data-i18n="servicesBadge">
+          Complete Clinical Directory
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-deepest mt-2" data-i18n="servicesTitle">
+          Services, Treatments, Surgeries & Facilities
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2" data-i18n="servicesSubtitle">
+          Explore all 70+ specialized pediatric, neonatal, ENT, diagnostic, surgical, and inpatient facilities available at NEOKIDZ HOSPITAL.
+        </p>
+      </div>
+
+      <!-- Search & Category Filter Controls -->
+      <div class="bg-brand-lightest p-4 sm:p-5 rounded-3xl border border-purple-100 mb-6 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <input
+              id="service-search"
+              type="text"
+              oninput="renderServices()"
+              placeholder="Search services (e.g., NICU, Vaccination, ENT, Endoscopy, Hearing Aid, Jaundice...)"
+              class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary"
+            />
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-brand-dark bg-brand-light px-4 py-3 rounded-2xl text-center">
+            <span id="service-count">76</span> <span data-i18n="itemsListed">Services & Facilities Listed</span>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div id="service-tabs" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Services Grid -->
+      <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- "Our vedio" Section (Exact heading requested + 8 Video Slideshow) -->
+  <section id="videos" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-light text-brand-primary text-xs font-bold uppercase tracking-wider" data-i18n="videoBadge">
+          Hospital & Care Showcase
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-deepest mt-2" data-i18n="ourVideoHeading">
+          Our vedio
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1" data-i18n="ourVideoSub">
+          Watch walkthroughs, patient care highlights, and awareness clips from NEOKIDZ HOSPITAL.
+        </p>
+      </div>
+      <a
+        href="https://www.instagram.com/reels/DMFpgDWJ32m/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-purple-700 to-pink-600 text-white text-xs sm:text-sm font-bold shadow-md hover:opacity-95 transition self-start sm:self-auto"
+      >
+        <span>▶</span>
+        <span data-i18n="watchInstaReel">Watch Featured Instagram Reel</span>
+      </a>
+    </div>
+
+    <!-- Video Slideshow Player Container -->
+    <div class="bg-brand-deepest rounded-3xl p-4 sm:p-6 shadow-2xl border border-purple-900 text-white">
+      <div class="relative max-w-4xl mx-auto">
+        <!-- Active Video Stage -->
+        <div class="relative rounded-2xl overflow-hidden bg-black aspect-video border border-purple-700/60 shadow-inner">
+          <video
+            id="main-video-player"
+            controls
+            playsinline
+            preload="metadata"
+            class="w-full h-full object-contain bg-black"
+          >
+            <source id="main-video-source" src="Vedio 1.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video playback.
+          </video>
+
+          <!-- Top-Left Video Badge -->
+          <div class="absolute top-3 left-3 pointer-events-none bg-brand-deepest/85 backdrop-blur-sm border border-purple-400/30 px-3 py-1 rounded-full text-xs font-bold text-purple-100">
+            <span id="video-slide-label">Vedio 1 (MP4)</span>
+          </div>
+
+          <!-- Top-Right Watermark -->
+          <div class="watermark-pill absolute top-3 right-3 pointer-events-none px-2.5 py-1 rounded-xl hidden sm:flex items-center gap-1.5">
+            <img
+              src="Neokidz hospital logo.jpg"
+              alt="Neokidz Logo"
+              onerror="this.onerror=null;this.src='https://placehold.co/32x32/5B21B6/FFFFFF?text=NK';"
+              class="w-5 h-5 rounded object-cover"
+            />
+            <span class="text-[11px] font-bold text-white">NEOKIDZ HOSPITAL</span>
+          </div>
+        </div>
+
+        <!-- Video Navigation Bar -->
+        <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button
+              onclick="changeVideoSlide(-1)"
+              class="px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-accent text-white font-bold text-sm transition flex items-center gap-1.5"
+            >
+              <span>‹</span> <span data-i18n="prevVideo">Previous</span>
+            </button>
+            <span id="video-counter" class="text-sm font-bold text-purple-200 px-2">
+              1 / 8
+            </span>
+            <button
+              onclick="changeVideoSlide(1)"
+              class="px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-accent text-white font-bold text-sm transition flex items-center gap-1.5"
+            >
+              <span data-i18n="nextVideo">Next</span> <span>›</span>
+            </button>
+          </div>
+
+          <!-- Quick Select Pills for All 8 Videos -->
+          <div id="video-pills" class="flex items-center gap-1.5 flex-wrap justify-center">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Photo Gallery Section (All 18 File Manager Images with Watermark & Lightbox) -->
+  <section id="gallery" class="bg-brand-light/60 border-y border-purple-200/70 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary text-xs font-bold uppercase tracking-wider shadow-sm" data-i18n="galleryBadge">
+          Infrastructure & Care Moments
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-deepest mt-2" data-i18n="galleryTitle">
+          Hospital Photo Gallery
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2" data-i18n="gallerySubtitle">
+          Take a closer look at our NICU, Operation Theater, Advanced Medical Equipment, Waiting Halls, Pharmacy, and Happy Family Moments.
+        </p>
+      </div>
+
+      <!-- Gallery Filter Buttons -->
+      <div id="gallery-filters" class="flex items-center justify-center gap-2 flex-wrap mb-8">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Reviews & Social Media Proof Section (Authentic Rating Only — Zero Fabricated Reviews) -->
+  <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="bg-gradient-to-br from-brand-deepest via-brand-dark to-brand-primary rounded-3xl p-6 sm:p-10 text-white shadow-xl">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider" data-i18n="reviewsBadge">
+            Verified Patient Trust
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight" data-i18n="reviewsTitle">
+            Trusted by Families Across Tadepalligudem
+          </h2>
+          <p class="text-purple-100 text-sm sm:text-base leading-relaxed" data-i18n="reviewsDesc">
+            NEOKIDZ HOSPITAL is proud to maintain a 4.9-star rating across 294 verified Google reviews from parents and patients. Read authentic parent experiences directly on our official Google Business profile or share your feedback with us.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="https://share.google/XGRjxNVNVrFc1TYhS"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-brand-deepest hover:bg-brand-light font-bold text-sm shadow-lg transition"
+            >
+              <span>⭐</span>
+              <span data-i18n="readGoogleReviews">Read All 294 Reviews on Google</span>
+            </a>
+            <a
+              href="https://www.instagram.com/neokidz_hospital/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-purple-300/30 text-white font-semibold text-sm transition"
+            >
+              <span>📸</span>
+              <span>Instagram</span>
+            </a>
+            <a
+              href="https://www.facebook.com/NeoKidzhospital/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-purple-300/30 text-white font-semibold text-sm transition"
+            >
+              <span>📘</span>
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Google Rating Summary Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-widest text-brand-primary">
+              Google Business Profile
+            </div>
+            <div class="text-5xl sm:text-6xl font-extrabold text-brand-deepest">
+              4.9
+            </div>
+            <div class="text-2xl text-amber-400 tracking-widest" aria-label="4.9 out of 5 stars">
+              ★★★★★
+            </div>
+            <div class="text-sm sm:text-base font-bold text-slate-700" data-i18n="basedOnReviews">
+              Based on 294 Verified Google Reviews
+            </div>
+            <div class="pt-3 border-t border-purple-100">
+              <a
+                href="https://share.google/XGRjxNVNVrFc1TYhS"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block w-full py-3 px-4 rounded-2xl bg-brand-primary hover:bg-brand-dark text-white font-bold text-sm transition"
+                data-i18n="writeReviewBtn"
+              >
+                View or Write a Google Review ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- General FAQs Section -->
+  <section id="faqs" class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div class="text-center mb-8">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-brand-light text-brand-primary text-xs font-bold uppercase tracking-wider" data-i18n="faqBadge">
+        Parent & Patient Guide
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-deepest mt-2" data-i18n="faqTitle">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <div id="faq-list" class="space-y-3">
+      <!-- Populated dynamically in English / Telugu -->
+    </div>
+  </section>
+
+  <!-- Contact, Address & Embedded Google Map Section -->
+  <section id="contact" class="bg-white border-t border-purple-100 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-light text-brand-primary text-xs font-bold uppercase tracking-wider" data-i18n="contactBadge">
+          Visit Us in Tadepalligudem
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-deepest mt-2" data-i18n="contactTitle">
+          Location, Timings & Contact
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Contact Details Card -->
+        <div class="lg:col-span-5 bg-brand-lightest rounded-3xl p-6 sm:p-8 border border-purple-100 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-primary" data-i18n="addressHeading">
+                Hospital Address
+              </h3>
+              <p class="text-sm sm:text-base font-medium text-slate-800 mt-1.5 leading-relaxed">
+                1B, RAMARAOPET, Revenue Ward 13, H.No 2-2-4/1A, Kokavari Street, Behind SBI E-Corner, Beside Subbaraju Garu Hospital, Ramarao Peta, Tadepalligudem, Andhra Pradesh 534101
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-primary" data-i18n="phoneWhatsappHeading">
+                Phone & WhatsApp (24/7)
+              </h3>
+              <div class="mt-1.5 flex flex-wrap items-center gap-3">
+                <a href="tel:+917013037907" class="text-lg font-extrabold text-brand-deepest hover:text-brand-primary">
+                  +91 7013037907
+                </a>
+                <a
+                  href="https://wa.me/917013037907"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition"
+                >
+                  WhatsApp Chat
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-primary" data-i18n="emailHeading">
+                Email
+              </h3>
+              <a href="mailto:nakkakranthikumar1234@gmail.com" class="text-sm sm:text-base font-semibold text-slate-800 hover:text-brand-primary break-all mt-1 inline-block">
+                nakkakranthikumar1234@gmail.com
+              </a>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-primary" data-i18n="timingsHeading">
+                OP & Emergency Hours
+              </h3>
+              <ul class="text-sm text-slate-700 space-y-1 mt-1.5 font-medium">
+                <li data-i18n="opTimingsMonSat">Mon – Sat: Morning 9:00 AM – 2:00 PM & Evening 6:00 PM – 8:00 PM</li>
+                <li data-i18n="opTimingsSun">Sunday: 11:00 AM – 1:00 PM | Emergency & NICU: Open 24x7</li>
+              </ul>
+            </div>
+          </div>
+
+          <a
+            href="https://share.google/XGRjxNVNVrFc1TYhS"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-5 rounded-2xl bg-brand-dark hover:bg-brand-deepest text-white font-bold text-sm text-center shadow-md transition"
+            data-i18n="openGoogleMaps"
+          >
+            📍 Open Directions in Google Maps
+          </a>
+        </div>
+
+        <!-- Embedded Map -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-purple-200 shadow-md min-h-[340px] bg-brand-light">
+          <iframe
+            title="NEOKIDZ HOSPITAL Tadepalligudem Map"
+            src="https://maps.google.com/maps?q=NEOKIDZ%20ENT%20%26%20CHILDREN%20HOSPITAL%20Tadepalligudem&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[340px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-deepest text-purple-200 py-10 px-4 sm:px-6 pb-24 sm:pb-12">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img
+          src="Neokidz hospital logo.jpg"
+          alt="NEOKIDZ HOSPITAL Logo"
+          onerror="this.onerror=null;this.src='https://placehold.co/64x64/5B21B6/FFFFFF?text=NK';"
+          class="w-11 h-11 rounded-xl object-cover border border-purple-400"
+        />
+        <div>
+          <div class="text-white font-extrabold text-base">NEOKIDZ HOSPITAL</div>
+          <div class="text-xs text-purple-300" data-i18n="tagline">The Place Where Healing Start</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs sm:text-sm font-semibold">
+        <a href="https://share.google/XGRjxNVNVrFc1TYhS" target="_blank" rel="noopener noreferrer" class="hover:text-white">Google Maps</a>
+        <span>•</span>
+        <a href="https://www.instagram.com/neokidz_hospital/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram</a>
+        <span>•</span>
+        <a href="https://www.facebook.com/NeoKidzhospital/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Facebook</a>
+      </div>
+
+      <div class="text-xs text-purple-300 text-center md:text-right">
+        © <span id="current-year">2026</span> NEOKIDZ HOSPITAL, Tadepalligudem.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-white/95 backdrop-blur-md border-t border-purple-200 p-2.5 grid grid-cols-2 gap-2 shadow-2xl">
+    <a
+      href="tel:+917013037907"
+      class="py-2.5 px-3 rounded-xl bg-brand-dark text-white font-bold text-xs text-center flex items-center justify-center gap-1.5"
+    >
+      <span>📞</span> <span data-i18n="callNow">Call 7013037907</span>
+    </a>
+    <a
+      href="https://wa.me/917013037907"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs text-center flex items-center justify-center gap-1.5"
+    >
+      <span>💬</span> <span>WhatsApp</span>
+    </a>
   </div>
-  <form id="form">
-    <h3 data-i="fm_h"></h3>
-    <input id="fn" required data-ph="fm_n" autocomplete="name">
-    <input id="fp" required type="tel" data-ph="fm_p" autocomplete="tel" inputmode="tel">
-    <textarea id="fm" data-ph="fm_m"></textarea>
-    <button class="btn" type="submit" data-i="fm_b"></button>
-    <small style="color:#6b5a82" data-i="fm_note"></small>
-  </form>
-</div></section>
 
-<footer class="foot"><div class="wrap">
-  <div class="fg">
-    <div><img src="Neokidz%20hospital%20logo.jpg" alt="Neokidz Hospital logo"><p><span data-i="tagline"></span><br>1B, Ramarao Peta, Kokavari Street, behind SBI E-Corner, beside Subbaraju garu hospital, Tadepalligudem – 534101, Andhra Pradesh</p></div>
-    <div><h4 data-i="ft_q"></h4><a href="#about" data-i="n_about"></a><a href="#services" data-i="n_services"></a><a href="#doctors" data-i="n_doctors"></a><a href="#gallery" data-i="n_gallery"></a><a href="#tips" data-i="n_tips"></a><a href="#faq" data-i="n_faq"></a></div>
-    <div><h4 data-i="n_contact"></h4><a href="tel:+917013037907">7013037907</a><a href="https://wa.me/917013037907" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/neokidz_hospital/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/NeoKidzhospital/" target="_blank" rel="noopener">Facebook</a></div>
+  <!-- Full-Screen Lightbox Modal for Photo Gallery -->
+  <div
+    id="lightbox-modal"
+    onclick="closeLightbox(event)"
+    class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm p-4 flex items-center justify-center"
+  >
+    <div class="relative max-w-4xl w-full bg-brand-deepest rounded-3xl overflow-hidden border border-purple-400/30 shadow-2xl" onclick="event.stopPropagation()">
+      <button
+        onclick="closeLightbox()"
+        aria-label="Close Preview"
+        class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white text-brand-deepest font-extrabold flex items-center justify-center shadow-lg hover:bg-brand-light"
+      >
+        ✕
+      </button>
+      <div class="relative bg-black flex items-center justify-center max-h-[75vh]">
+        <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain" />
+        <div class="watermark-pill absolute bottom-3 right-3 px-3 py-1.5 rounded-xl flex items-center gap-2">
+          <img
+            src="Neokidz hospital logo.jpg"
+            alt="Neokidz Logo"
+            onerror="this.onerror=null;this.src='https://placehold.co/32x32/5B21B6/FFFFFF?text=NK';"
+            class="w-5 h-5 rounded object-cover"
+          />
+          <span class="text-xs font-bold text-white">NEOKIDZ HOSPITAL, Tadepalligudem</span>
+        </div>
+      </div>
+      <div class="p-4 bg-brand-deepest text-white flex items-center justify-between">
+        <span id="lightbox-title" class="font-bold text-sm sm:text-base"></span>
+        <span id="lightbox-cat" class="text-xs px-3 py-1 rounded-full bg-brand-primary text-purple-100 font-semibold"></span>
+      </div>
+    </div>
   </div>
-  <div class="fb">© 2026 Neokidz Hospital, Tadepalligudem. All rights reserved.</div>
-</div></footer>
 
-<a class="wa" href="https://wa.me/917013037907" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.5 19.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.6 10.6 0 0 1 16 5.4zm-4 5.3c-.3 0-.7.1-1 .5-.4.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.3 2.600 4.100 6.400 5.600 3.200 1.200 3.800 1 4.500.9.700-.1 2.200-.9 2.500-1.800.3-.9.3-1.600.2-1.800-.1-.2-.4-.3-.8-.5l-2.600-1.200c-.3-.1-.6-.2-.9.200l-1.100 1.400c-.2.300-.4.300-.8.100-.4-.2-1.600-.6-3-1.900-1.100-1-1.900-2.300-2.100-2.700-.2-.4 0-.6.200-.8l.6-.7c.2-.2.200-.4.400-.6.100-.3.100-.5 0-.7l-1.200-2.900c-.3-.7-.6-.7-.9-.7z"/></svg></a>
+  <script>
+    // =========================================================================
+    // 1. IMAGE FALLBACK HELPER
+    // =========================================================================
+    function handleImageFallback(imgEl, label) {
+      imgEl.onerror = null;
+      const encoded = encodeURIComponent(label || 'NEOKIDZ HOSPITAL');
+      imgEl.src = `https://placehold.co/800x600/4C1D95/F3E8FF?text=${encoded}`;
+    }
 
-<div class="lb" id="lb"><button aria-label="Close">&times;</button><img alt=""></div>
+    // =========================================================================
+    // 2. BILINGUAL TRANSLATIONS (ENGLISH & TELUGU)
+    // =========================================================================
+    let currentLang = 'en';
 
-<script>
-const IMG='', VID='';
-const T={
-en:{name:'Neokidz Hospital',n_about:'About',n_services:'Services',n_doctors:'Doctors',n_gallery:'Gallery',n_videos:'Videos',n_faq:'FAQs',n_contact:'Contact',book:'Book now',
-tagline:'The Place Where Healing Starts',namesub:'Caring for newborns, children and teens in Tadepalligudem, day and night.',
-rb1:'Monday – Saturday: 09:00 AM – 02:00 PM and 06:00 PM – 08:00 PM',rb2:'Sunday: 11:00 AM – 01:00 PM',rb3:'Emergency 24/7 : 7013037907',
-h1:'Gentle, expert care for your little ones, around the clock.',sub:'Paediatric, newborn and ENT care in Tadepalligudem, with two qualified doctors and emergency services open 24 hours a day.',book2:'Book an appointment',call:'Call 7013037907',
-a_h:'About Neokidz Hospital',a_p1:'Neokidz Hospital in Ramarao Peta, Tadepalligudem is dedicated to the health of newborns, children and adolescents, with paediatric, neonatal and ENT care under one roof.',a_p2:'Our doctors explain every step to parents in simple words, and our team is available day and night. The hospital has infant intensive care, an advanced operation theatre, a pharmacy and comfortable waiting halls.',a_btn:'See our services',
-s_h:'Our services',s_p:'Everything your child may need, from newborn care and vaccination to ENT and emergency treatment.',
-d_h:'Meet our doctors',d_p:'Two doctors working together for the health of your child.',
-d1_role:'Paediatrician and Neonatologist',d1_bio:'Dr. Sneha Reddy cares for newborns, infants and children, from routine check-ups and vaccination to sick newborn care. She takes time to answer parents questions and gives clear, practical advice.',
-d2_role:'Anaesthetist, ENT and Emergency Physician',d2_bio:'Dr. Madhu Chaitanya brings expertise in anaesthesia, ENT and emergency medicine to the hospital, supporting safe procedures and prompt care when a child needs urgent attention.',
-g_h:'Photo gallery',g_p:'A look around our hospital, rooms and equipment. Tap a photo to enlarge it.',
-v_h:'Our Videos',v_p:'Watch our hospital and care in action.',
-f_h:'Frequently asked questions',f_p:'Quick answers to common questions.',
-c_h:'Visit or contact us',c_addr:'Address',c_phone:'Phone & WhatsApp',c_time:'Timings',t1:'Monday – Saturday',t2:'Sunday',t3:'Emergency',t3v:'24 hours, every day',reviews:'Google reviews',directions:'Get directions',
-fm_h:'Request an appointment',fm_n:'Your name',fm_p:'Mobile number',fm_m:'Tell us your concern (optional)',fm_b:'Send on WhatsApp',fm_note:'This opens WhatsApp with your details filled in. You can also call 7013037907.',
-wa:'Hello Neokidz Hospital, I would like to book an appointment for my child.',cap:['Dr. R.D.M. Sneha Reddy','Dr. M. Madhu Chaitanya','Our hospital','Hospital entrance']},
-te:{name:'నియోకిడ్జ్ హాస్పిటల్',n_about:'మా గురించి',n_services:'సేవలు',n_doctors:'వైద్యులు',n_gallery:'గ్యాలరీ',n_videos:'వీడియోలు',n_faq:'ప్రశ్నలు',n_contact:'సంప్రదించండి',book:'అపాయింట్‌మెంట్',
-tagline:'స్వస్థత మొదలయ్యే చోటు',namesub:'తాడేపల్లిగూడెంలో నవజాత శిశువులు, పిల్లలు మరియు టీనేజర్లకు రాత్రింబవళ్లు శ్రద్ధ.',
-rb1:'సోమవారం – శనివారం: ఉ. 09:00 – మ. 02:00 మరియు సా. 06:00 – రా. 08:00',rb2:'ఆదివారం: ఉ. 11:00 – మ. 01:00',rb3:'అత్యవసరం 24/7 : 7013037907',
-h1:'మీ చిన్నారుల కోసం మృదువైన, నిపుణమైన సంరక్షణ, 24 గంటలూ.',sub:'తాడేపల్లిగూడెంలో పిల్లల వైద్యం, నవజాత శిశు సంరక్షణ మరియు ENT సేవలు. ఇద్దరు అర్హత కలిగిన వైద్యులు, 24 గంటల అత్యవసర సేవలు.',book2:'అపాయింట్‌మెంట్ బుక్ చేయండి',call:'కాల్ చేయండి 7013037907',
-a_h:'నియోకిడ్జ్ హాస్పిటల్ గురించి',a_p1:'తాడేపల్లిగూడెం, రామారావుపేటలోని నియోకిడ్జ్ హాస్పిటల్ నవజాత శిశువులు, పిల్లలు మరియు టీనేజర్ల ఆరోగ్యానికి అంకితమై, పిల్లల వైద్యం, నియోనేటల్ మరియు ENT సేవలను ఒకే చోట అందిస్తుంది.',a_p2:'మా వైద్యులు ప్రతి దశను తల్లిదండ్రులకు సులభమైన మాటల్లో వివరిస్తారు. మా బృందం రాత్రింబవళ్లు అందుబాటులో ఉంటుంది. ఇన్‌ఫాంట్ ఇంటెన్సివ్ కేర్, ఆధునిక ఆపరేషన్ థియేటర్, ఫార్మసీ, వెయిటింగ్ హాళ్లు ఉన్నాయి.',a_btn:'మా సేవలు చూడండి',
-s_h:'మా సేవలు',s_p:'నవజాత శిశు సంరక్షణ, టీకాల నుండి ENT, అత్యవసర చికిత్స వరకు మీ చిన్నారికి అవసరమైనవన్నీ.',
-d_h:'మా వైద్యులు',d_p:'మీ చిన్నారి ఆరోగ్యం కోసం కలిసి పనిచేసే ఇద్దరు వైద్యులు.',
-d1_role:'చిన్నపిల్లల వైద్యులు మరియు నియోనేటాలజిస్ట్',d1_bio:'డా. స్నేహ రెడ్డి నవజాత శిశువులు, చిన్నారులు మరియు పిల్లలకు సాధారణ పరీక్షలు, టీకాల నుండి అనారోగ్యంతో ఉన్న నవజాత శిశువుల సంరక్షణ వరకు చూస్తారు. తల్లిదండ్రుల ప్రశ్నలకు సమయం తీసుకుని స్పష్టమైన సలహా ఇస్తారు.',
-d2_role:'అనస్థీషియా, ENT మరియు ఎమర్జెన్సీ ఫిజిషియన్',d2_bio:'డా. మధు చైతన్య అనస్థీషియా, ENT మరియు అత్యవసర వైద్యంలో నైపుణ్యంతో, సురక్షితమైన ప్రక్రియలకు మరియు పిల్లలకు అత్యవసర సమయంలో తక్షణ సంరక్షణకు తోడ్పడతారు.',
-g_h:'ఫోటో గ్యాలరీ',g_p:'మా ఆసుపత్రి, గదులు, పరికరాల చిత్రాలు. పెద్దగా చూడటానికి ఫోటోను తాకండి.',
-v_h:'మా వీడియోలు',v_p:'మా ఆసుపత్రి మరియు సేవలను వీడియోల్లో చూడండి.',
-f_h:'తరచూ అడిగే ప్రశ్నలు',f_p:'సాధారణ ప్రశ్నలకు త్వరిత సమాధానాలు.',
-c_h:'సంప్రదించండి',c_addr:'చిరునామా',c_phone:'ఫోన్ & వాట్సాప్',c_time:'సమయాలు',t1:'సోమ – శని',t2:'ఆదివారం',t3:'అత్యవసరం',t3v:'రోజూ 24 గంటలు',reviews:'గూగుల్ రివ్యూలు',directions:'దారి చూపు',
-fm_h:'అపాయింట్‌మెంట్ కోసం అభ్యర్థన',fm_n:'మీ పేరు',fm_p:'మొబైల్ నంబర్',fm_m:'మీ సమస్య (ఐచ్ఛికం)',fm_b:'వాట్సాప్‌లో పంపండి',fm_note:'ఇది మీ వివరాలతో వాట్సాప్ తెరుస్తుంది. 7013037907 కు కాల్ కూడా చేయవచ్చు.',
-wa:'నమస్కారం నియోకిడ్జ్ హాస్పిటల్, నా బిడ్డ కోసం అపాయింట్‌మెంట్ బుక్ చేయాలనుకుంటున్నాను.',cap:['డా. ఆర్.డి.ఎం. స్నేహ రెడ్డి','డా. ఎం. మధు చైతన్య','మా ఆసుపత్రి','ఆసుపత్రి ప్రవేశం']}
-};
-// [English title, Telugu title, items (English), highlighted]
-const S=[
-['Emergency & Critical Care (24 hours)','అత్యవసర & క్రిటికల్ కేర్ (24 గంటలు)',['Open 24x7','24 Hours Emergency Service','24/7 Paediatric Critical Care Emergency Services','24/7 Neonatal Care Services','24 Hours In-House Consultants','24 Hours Centralised Oxygen','24 Hours Sample Collection'],1],
-['Paediatric Care','పిల్లల వైద్యం',['Pediatric Care','Viral Fever','Routine Health Checkup','General Check up','Preventive Health Check','Blood Pressure Check-Up','Thyroid Care','Child Adolescent','Prescription And Medication','Nursing Care','Pediatric Wound Dressing','Pediatric Wound Debridement','Bandaging','De-Worming','Habit Correction','Children Eyecare']],
-['Newborn (Neonatal) Care','నవజాత శిశు సంరక్షణ',['Neonatology Care','Neonatal Nursing','Newborn Check-Up','Neonatal Illness & Sick New Born Care','Neuro-development of Premature Babies','Neonatal Counselling','New Born Mother Counseling']],
-['Vaccination & Growth','టీకాలు & ఎదుగుదల పర్యవేక్షణ',['Vaccination','Pediatric & Adolescent Vaccination','Growth Monitoring','Growth Assessment']],
-['Nutrition & Counselling','పోషణ & కౌన్సెలింగ్',['Nutrition Counselling','Infant & Child Nutrition','Baby Nutrition','Diet Counselling For Children','Lactation Counselling','Child Counselling','Behavioral Counselling','Delayed speech and language development']],
-['ENT & Hearing','ENT & వినికిడి సేవలు',['Ent Checkup (General)','Ent Examination','Ear Cleaning','Ear Microscopy','ENT Endoscopy','Video Endoscopy','Ear Endoscopy','Digital Hearing Aid Trial & Fitting','Provides Hearing Aid','Hearing Aid Counselling','Hearing Aid Fitting Service','Ear Piercing','Earlobe Repair','Foreign Body Removal']],
-['Diagnostics & Lab','డయాగ్నస్టిక్స్ & ల్యాబ్',['Diagnostic Services','Blood Sample Collection','Biopsy','Endoscopy']],
-['Surgery & Procedures','శస్త్రచికిత్సలు & ప్రక్రియలు',['Pediatric Otolaryngology','Adeno Tonsillectomy','Tongue Tie Release','Pediatric Surgical Consultation','Small Surgical Procedures','Castration','Tubectomy','Blood Transfusion','Epidural Test Dose','Preoperative Care','Post Operative Care']],
-['Facilities','సదుపాయాలు',['Common Bathroom','Parking Available','Wheel Chair Accessible In Car Parking','Wheel Chair Accessible Entrance And Exit']]];
-const F=[
-['What are your timings?','మీ సమయాలు ఏమిటి?','Monday to Saturday: 9 AM – 2 PM and 6 PM – 8 PM. Sunday: 11 AM – 1 PM. Emergency services are available 24 hours a day.','సోమ–శని: ఉ. 9 – మ. 2, సా. 6 – రా. 8. ఆదివారం: ఉ. 11 – మ. 1. అత్యవసర సేవలు 24 గంటలూ అందుబాటులో ఉంటాయి.'],
-['How do I book an appointment?','అపాయింట్‌మెంట్ ఎలా బుక్ చేయాలి?','Fill in the form in the Contact section to send us a WhatsApp message, or call 7013037907.','కాంటాక్ట్ విభాగంలోని ఫారమ్ నింపి వాట్సాప్ సందేశం పంపండి, లేదా 7013037907 కు కాల్ చేయండి.'],
-['Which age groups do you treat?','ఏ వయసు పిల్లలకు చికిత్స చేస్తారు?','We care for newborns, infants, children and adolescents.','నవజాత శిశువులు, చిన్నారులు, పిల్లలు మరియు టీనేజర్లకు చికిత్స అందిస్తాము.'],
-['Is emergency care available at night?','రాత్రిపూట అత్యవసర సేవలు ఉంటాయా?','Yes. Emergency service, paediatric critical care and neonatal care are available 24 hours a day, every day.','అవును. అత్యవసర సేవలు, పిల్లల క్రిటికల్ కేర్ మరియు నవజాత శిశు సంరక్షణ రోజంతా 24 గంటలూ అందుబాటులో ఉంటాయి.'],
-['Do you give vaccinations?','టీకాలు వేస్తారా?','Yes. We offer vaccination for children and adolescents.','అవును. పిల్లలకు మరియు టీనేజర్లకు టీకాలు అందిస్తాము.'],
-['Do you offer ENT and hearing services?','ENT, వినికిడి సేవలు ఉన్నాయా?','Yes. We provide ENT check-ups, ear care and hearing aid trial and fitting. See the Services section for details.','అవును. ENT పరీక్షలు, చెవి సంరక్షణ, వినికిడి యంత్రం ట్రయల్ మరియు ఫిట్టింగ్ అందిస్తాము. వివరాలు సేవల విభాగంలో చూడండి.'],
-['Where are you located, and is parking available?','మీ చిరునామా ఏమిటి? పార్కింగ్ ఉందా?','Ramarao Peta, Tadepalligudem, behind SBI E-Corner and beside Subbaraju garu hospital. Parking is available, and the entrance and car parking are wheelchair accessible.','రామారావుపేట, తాడేపల్లిగూడెం, SBI ఇ-కార్నర్ వెనుక, సుబ్బరాజు గారి హాస్పిటల్ పక్కన. పార్కింగ్ అందుబాటులో ఉంది; ప్రవేశం మరియు కార్ పార్కింగ్ వీల్‌చైర్‌కు అనుకూలం.']];
-// File names must match your files exactly (GitHub is case-sensitive)
-const GAL=[['Hospital Building','Hospital building'],['Hospital Entrance','Hospital entrance'],['DR. Sneha Reddy','Dr. R.D.M. Sneha Reddy'],['Dr. Madhu Chaitanya','Dr. M. Madhu Chaitanya'],['Baby Care','Baby care'],['Infant Intensive care 1','Infant intensive care'],['Treatment for Neonatal Jaundice','Treatment for neonatal jaundice'],['Treatment with Advanced Equipment','Treatment with advanced equipment'],['Advanced Equipment','Advanced equipment'],['Advanced Operation Theater','Advanced operation theatre'],['O.P. File','OP file'],['Pharmacy','Pharmacy'],['Waiting hall 1','Waiting hall'],['Waiting Hall 2','Waiting hall'],['Waiting Hall 3','Waiting hall'],['Snap with Baby Parents 1','With baby and parents'],['Snap with Baby Parents 2','With baby and parents']];
-const SL=[['DR. Sneha Reddy',0],['Dr. Madhu Chaitanya',1],['Hospital Building',2],['Hospital Entrance',3]];
-const src=n=>encodeURI(IMG+n+'.png');
-let lang='en';const $=s=>document.querySelector(s);
+    const translations = {
+      en: {
+        emergency247: "24/7 Neonatal & Pediatric Emergency",
+        topLocation: "Ramarao Peta, Tadepalligudem, AP 534101",
+        whatsappUs: "WhatsApp",
+        tagline: "The Place Where Healing Start",
+        navTour: "Facility Tour",
+        navDoctors: "Doctors",
+        navServices: "Services",
+        navVideos: "Our vedio",
+        navGallery: "Gallery",
+        navReviews: "Reviews",
+        navFaqs: "FAQs",
+        navContact: "Contact",
+        heroBadge: "Tadepalligudem's Dedicated Pediatric, NICU & ENT Center",
+        heroDesc: "Compassionate 24/7 Neonatal Intensive Care (NICU), Pediatric Care, Pediatric & Adult ENT, Endoscopy, Hearing Aid Solutions, and Emergency Services in the heart of Tadepalligudem.",
+        opTimingsTitle: "Consultation Timings & Emergency",
+        opTimingsMonSat: "Mon – Sat: Morning 9:00 AM – 2:00 PM & Evening 6:00 PM – 8:00 PM",
+        opTimingsSun: "Sunday: 11:00 AM – 1:00 PM | Emergency & NICU: Open 24x7",
+        bookWhatsapp: "Book on WhatsApp (7013037907)",
+        callNow: "Call 7013037907",
+        statRating: "Google Rating (294 Reviews)",
+        statBeds: "Dedicated Hospital Beds",
+        statEmergency: "NICU & Pediatric Emergency",
+        statExp: "Pediatric & NICU Expertise",
+        doctorsBadge: "Specialist Medical Team",
+        doctorsTitle: "Meet Our Doctors",
+        doctorsSubtitle: "Dedicated specialists providing evidence-based neonatal, pediatric, ENT, and emergency care in English & Telugu.",
+        doc1Role: "Consultant Pediatrician & Neonatologist",
+        doc1Bio: "Senior Pediatrician and Neonatologist with over 10 years of clinical expertise in Newborn Intensive Care (NICU), neuro-development of premature babies, neonatal jaundice management, childhood & adolescent vaccinations, growth monitoring, and holistic pediatric wellness.",
+        doc2Role: "ENT Specialist, Anaesthesiologist & Emergency Physician",
+        doc2Bio: "Experienced ENT (Otolaryngology) Specialist, Anaesthesiologist, and Emergency Physician with 6–7 years of hospital expertise in pediatric & adult ENT care, ear & video endoscopy, adeno-tonsillectomy, digital hearing aid fitting, painless surgical anaesthesia, and 24/7 critical care emergencies.",
+        langSpoken: "Languages: English, తెలుగు",
+        bookConsult: "Book Consultation",
+        servicesBadge: "Complete Clinical Directory",
+        servicesTitle: "Services, Treatments, Surgeries & Facilities",
+        servicesSubtitle: "Explore all specialized pediatric, neonatal, ENT, diagnostic, surgical, and inpatient facilities available at NEOKIDZ HOSPITAL.",
+        itemsListed: "Services & Facilities Listed",
+        videoBadge: "Hospital & Care Showcase",
+        ourVideoHeading: "Our vedio",
+        ourVideoSub: "Watch walkthroughs, patient care highlights, and awareness clips from NEOKIDZ HOSPITAL.",
+        watchInstaReel: "Watch Featured Instagram Reel",
+        prevVideo: "Previous",
+        nextVideo: "Next",
+        galleryBadge: "Infrastructure & Care Moments",
+        galleryTitle: "Hospital Photo Gallery",
+        gallerySubtitle: "Take a closer look at our NICU, Operation Theater, Advanced Medical Equipment, Waiting Halls, Pharmacy, and Happy Family Moments.",
+        reviewsBadge: "Verified Patient Trust",
+        reviewsTitle: "Trusted by Families Across Tadepalligudem",
+        reviewsDesc: "NEOKIDZ HOSPITAL is proud to maintain a 4.9-star rating across 294 verified Google reviews from parents and patients. Read authentic parent experiences directly on our official Google Business profile or share your feedback with us.",
+        readGoogleReviews: "Read All 294 Reviews on Google",
+        basedOnReviews: "Based on 294 Verified Google Reviews",
+        writeReviewBtn: "View or Write a Google Review ↗",
+        faqBadge: "Parent & Patient Guide",
+        faqTitle: "Frequently Asked Questions",
+        contactBadge: "Visit Us in Tadepalligudem",
+        contactTitle: "Location, Timings & Contact",
+        addressHeading: "Hospital Address",
+        phoneWhatsappHeading: "Phone & WhatsApp (24/7)",
+        emailHeading: "Email",
+        timingsHeading: "OP & Emergency Hours",
+        openGoogleMaps: "📍 Open Directions in Google Maps"
+      },
+      te: {
+        emergency247: "24/7 నవజాత శిశువుల (NICU) & పిల్లల అత్యవసర సేవలు",
+        topLocation: "రామారావు పేట, తాడేపల్లిగూడెం, ఆంధ్రప్రదేశ్ 534101",
+        whatsappUs: "వాట్సాప్",
+        tagline: "స్వస్థత ప్రారంభమయ్యే చోటు (The Place Where Healing Start)",
+        navTour: "ఆసుపత్రి విభాగాలు",
+        navDoctors: "వైద్యులు",
+        navServices: "సేవలు",
+        navVideos: "మా వీడియోలు",
+        navGallery: "ఫోటో గ్యాలరీ",
+        navReviews: "రివ్యూలు",
+        navFaqs: "సందేహాలు (FAQs)",
+        navContact: "సంప్రదించండి",
+        heroBadge: "తాడేపల్లిగూడెంలో పిల్లలు, NICU & ENT ప్రత్యేక ఆసుపత్రి",
+        heroDesc: "తాడేపల్లిగూడెంలో 24/7 నవజాత శిశువుల అత్యవసర చికిత్స (NICU), చిన్నపిల్లల వైద్యం, ENT (చెవి, ముక్కు, గొంతు) వైద్యం, ఎండోస్కోపీ, హియరింగ్ ఎయిడ్ మరియు అత్యవసర వైద్య సేవలు అందుబాటులో ఉన్నాయి.",
+        opTimingsTitle: "OP సమయాలు & అత్యవసర సేవలు",
+        opTimingsMonSat: "సోమ – శని: ఉదయం 9:00 – మధ్యాహ్నం 2:00 & సాయంత్రం 6:00 – రాత్రి 8:00",
+        opTimingsSun: "ఆదివారం: ఉదయం 11:00 – మధ్యాహ్నం 1:00 | అత్యవసర & NICU సేవలు: 24x7",
+        bookWhatsapp: "వాట్సాప్‌లో అపాయింట్‌మెంట్ (7013037907)",
+        callNow: "కాల్ చేయండి 7013037907",
+        statRating: "గూగుల్ రేటింగ్ (294 రివ్యూలు)",
+        statBeds: "ఆసుపత్రి పడకలు (Beds)",
+        statEmergency: "NICU & పిల్లల ఎమర్జెన్సీ",
+        statExp: "పిల్లల & NICU వైద్య అనుభవం",
+        doctorsBadge: "నిపుణులైన వైద్య బృందం",
+        doctorsTitle: "మా వైద్యులు",
+        doctorsSubtitle: "ఇంగ్లీష్ మరియు తెలుగు భాషలలో నవజాత శిశువులు, చిన్నపిల్లలు మరియు ENT వైద్య సేవలు అందించే నిపుణులు.",
+        doc1Role: "కన్సల్టెంట్ పీడియాట్రీషియన్ & నియోనాటాలజిస్ట్",
+        doc1Bio: "నవజాత శిశువుల ఇంటెన్సివ్ కేర్ (NICU), నెలలు నిండకుండా పుట్టిన పిల్లల నాడీ అభివృద్ధి, నవజాత శిశువుల కామెర్లు (Jaundice), పిల్లల టీకాలు (Vaccinations) మరియు ఎదుగుదల పర్యవేక్షణలో 10+ సంవత్సరాల అనుభవం కలిగిన సీనియర్ పిల్లల వైద్య నిపుణులు.",
+        doc2Role: "ENT నిపుణులు, అనస్థీషియాలజిస్ట్ & ఎమర్జెన్సీ ఫిజీషియన్",
+        doc2Bio: "పిల్లలు మరియు పెద్దల ENT వైద్యం, ఇయర్ & వీడియో ఎండోస్కోపీ, అడినో-టాన్సిలెక్టమీ, డిజిటల్ హియరింగ్ ఎయిడ్ ఫిట్టింగ్, అనస్థీషియా మరియు 24/7 క్రిటికల్ కేర్ ఎమర్జెన్సీ చికిత్సలలో 6–7 సంవత్సరాల అనుభవం కలిగిన నిపుణులు.",
+        langSpoken: "భాషలు: ఇంగ్లీష్, తెలుగు",
+        bookConsult: "అపాయింట్‌మెంట్ బుక్ చేయండి",
+        servicesBadge: "పూర్తి వైద్య సేవల జాబితా",
+        servicesTitle: "సేవలు, చికిత్సలు, శస్త్రచికిత్సలు & సదుపాయాలు",
+        servicesSubtitle: "నియోకిడ్జ్ ఆసుపత్రిలో అందుబాటులో ఉన్న చిన్నపిల్లల, NICU, ENT, డయాగ్నస్టిక్స్ మరియు ఆసుపత్రి సదుపాయాల పూర్తి వివరాలు.",
+        itemsListed: "సేవలు & సదుపాయాలు",
+        videoBadge: "ఆసుపత్రి వీడియోలు",
+        ourVideoHeading: "మా వీడియోలు (Our vedio)",
+        ourVideoSub: "నియోకిడ్జ్ ఆసుపత్రి సదుపాయాలు, చికిత్సలు మరియు ఆరోగ్య అవగాహన వీడియోలను వీక్షించండి.",
+        watchInstaReel: "ఇన్‌స్టాగ్రామ్ రీల్ చూడండి",
+        prevVideo: "మునుపటి వీడియో",
+        nextVideo: "తదుపరి వీడియో",
+        galleryBadge: "ఆసుపత్రి సదుపాయాలు & క్షణాలు",
+        galleryTitle: "ఫోటో గ్యాలరీ",
+        gallerySubtitle: "మా NICU, ఆపరేషన్ థియేటర్, ఆధునిక వైద్య పరికరాలు, వెయిటింగ్ హాల్స్, ఫార్మసీ మరియు తల్లిదండ్రుల సంతోషకర క్షణాలను చూడండి.",
+        reviewsBadge: "తల్లిదండ్రుల నమ్మకం",
+        reviewsTitle: "తాడేపల్లిగూడెం కుటుంబాల విశ్వాసం పొందిన ఆసుపత్రి",
+        reviewsDesc: "294 గూగుల్ రివ్యూలలో 4.9 స్టార్ రేటింగ్‌తో నియోకిడ్జ్ ఆసుపత్రి తల్లిదండ్రుల నమ్మకాన్ని పొందింది. మా గూగుల్ ప్రొఫైల్‌లో అసలైన రివ్యూలను చదవండి.",
+        readGoogleReviews: "గూగుల్‌లో 294 రివ్యూలు చదవండి",
+        basedOnReviews: "294 ధృవీకరించబడిన గూగుల్ రివ్యూల ఆధారంగా",
+        writeReviewBtn: "గూగుల్ రివ్యూ చూడండి లేదా రాయండి ↗",
+        faqBadge: "తల్లిదండ్రుల సందేహాలు",
+        faqTitle: "తరచుగా అడిగే ప్రశ్నలు (FAQs)",
+        contactBadge: "తాడేపల్లిగూడెంలో మా చిరునామా",
+        contactTitle: "చిరునామా, సమయాలు & సంప్రదింపు వివరాలు",
+        addressHeading: "ఆసుపత్రి చిరునామా",
+        phoneWhatsappHeading: "ఫోన్ & వాట్సాప్ (24/7)",
+        emailHeading: "ఈమెయిల్",
+        timingsHeading: "OP & అత్యవసర సమయాలు",
+        openGoogleMaps: "📍 గూగుల్ మ్యాప్స్‌లో దారి చూడండి"
+      }
+    };
 
-function render(){
-  const d=T[lang];document.documentElement.lang=lang;
-  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=d[e.dataset.i]);
-  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=d[e.dataset.ph]);
-  $('#l-en').classList.toggle('on',lang=='en');$('#l-te').classList.toggle('on',lang=='te');
-  $('#sgrid').innerHTML=S.map(s=>`<div class="card${s[3]?' em':''}"><h3>${lang=='en'?s[0]:s[1]}</h3><ul class="chips">${s[2].map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
-  $('#faqs').innerHTML=F.map(f=>`<details><summary>${lang=='en'?f[0]:f[1]}</summary><p>${lang=='en'?f[2]:f[3]}</p></details>`).join('');
-  $('#gal').querySelectorAll('figcaption').forEach((c,i)=>c.textContent=GAL[i][1]);
-  showSlide(si);vtitle();ribbon();
-}
-function ribbon(){const d=T[lang],u=`<span>${d.rb1}</span><span>|</span><span>${d.rb2}</span><span>|</span><span>${d.rb3}</span><span class="st">*******</span>`,g=`<div class="g">${u+u+u}</div>`;$('#mt').innerHTML=g+g.replace('class="g"','class="g" aria-hidden="true"')}
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;render()});
+    function setLanguage(lang) {
+      currentLang = lang;
+      const btnEn = document.getElementById('btn-en');
+      const btnTe = document.getElementById('btn-te');
 
-// hero slideshow
-const show=$('#show');let si=0,st;
-SL.forEach(([n],i)=>{const im=new Image();im.src=src(n);im.alt=T.en.cap[i];if(i==0)im.className='on';im.decoding='async';show.insertBefore(im,$('#sdots'))});
-SL.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=()=>{showSlide(i);restart()};$('#sdots').appendChild(b)});
-function showSlide(i){si=i;show.querySelectorAll('img').forEach((m,k)=>m.classList.toggle('on',k==i));$('#sdots').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k==i));$('#scap').textContent=T[lang].cap[i]}
-function restart(){clearInterval(st);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)st=setInterval(()=>showSlide((si+1)%SL.length),4500)}
+      if (lang === 'en') {
+        btnEn.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-brand-dark text-white shadow-sm';
+        btnTe.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-brand-dark hover:bg-purple-200/70';
+      } else {
+        btnTe.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-brand-dark text-white shadow-sm';
+        btnEn.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-brand-dark hover:bg-purple-200/70';
+      }
 
-// gallery + lightbox
-$('#gal').innerHTML=GAL.map(([n,c])=>`<figure class="wm"><img src="${src(n)}" alt="${c}" loading="lazy"><figcaption></figcaption></figure>`).join('');
-$('#gal').onclick=e=>{const f=e.target.closest('figure');if(!f)return;$('#lb img').src=f.querySelector('img').src;$('#lb').classList.add('on')};
-$('#lb').onclick=()=>$('#lb').classList.remove('on');
-addEventListener('keydown',e=>{if(e.key=='Escape')$('#lb').classList.remove('on')});
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
 
-// videos: same folder as index.html
-const VF=['Vedio 1','Vedio 2','Vedio 3','Vedio 4','Vedio 5','Vedio 6','Vedio 7','Vedio 8'];const NV=VF.length;let vi=0;
-$('#vtrack').innerHTML=Array.from({length:NV},(_,i)=>`<div><video controls playsinline preload="metadata"><source src="${encodeURI(VID+VF[i])}.mp4" type="video/mp4"><source src="${encodeURI(VID+VF[i])}.webm" type="video/webm"></video></div>`).join('');
-Array.from({length:NV},(_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Video '+(i+1));b.onclick=()=>goV(i);$('#vdots').appendChild(b)});
-function vtitle(){$('#vtitle').textContent=(lang=='en'?'Video ':'వీడియో ')+(vi+1)+' / '+NV}
-function goV(i){vi=(i+NV)%NV;document.querySelectorAll('#vtrack video').forEach(v=>v.pause());$('#vtrack').style.transform=`translateX(-${vi*100}%)`;$('#vdots').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k==vi));vtitle()}
-$('#vprev').onclick=()=>goV(vi-1);$('#vnext').onclick=()=>goV(vi+1);
-document.querySelectorAll('#vtrack video').forEach(v=>{v.addEventListener('ended',()=>{if(vi<NV-1)goV(vi+1)});
-  const fit=()=>{if(!v.videoWidth)return;v.style.aspectRatio=v.videoWidth+'/'+v.videoHeight;v.classList.toggle('land',v.videoWidth>v.videoHeight)};
-  v.addEventListener('loadedmetadata',fit);fit()});
+      const searchInput = document.getElementById('service-search');
+      if (searchInput) {
+        searchInput.placeholder = lang === 'en'
+          ? 'Search services (e.g., NICU, Vaccination, ENT, Endoscopy, Hearing Aid, Jaundice...)'
+          : 'సేవలను వెతకండి (ఉదా: NICU, టీకాలు, ENT, ఎండోస్కోపీ, హియరింగ్ ఎయిడ్...)';
+      }
 
-// WhatsApp appointment form
-$('#form').onsubmit=e=>{e.preventDefault();const m=`${T[lang].wa}\n${lang=='en'?'Name':'పేరు'}: ${$('#fn').value}\n${lang=='en'?'Mobile':'మొబైల్'}: ${$('#fp').value}\n${$('#fm').value}`;open('https://wa.me/917013037907?text='+encodeURIComponent(m),'_blank')};
+      renderServiceTabs();
+      renderServices();
+      renderGalleryFilters();
+      renderFaqs();
+      updateLiveClinicStatus();
+    }
 
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
 
-// ===== extra text =====
-Object.assign(T.en,{tb_em:'Emergency 24/7:',tb_ap:'Appointments:',tb_loc:'Ramarao Peta, Tadepalligudem',n_tips:'Health tips',
-bk_h:'Book Consultation',bk_any:'Any available doctor',
-w_h:'Why choose Neokidz?',w_p:'A children\'s hospital that is always open for your little one.',
-w1t:'Two dedicated doctors',w1s:'A paediatrician-neonatologist and an ENT, anaesthesia and emergency physician working together.',
-w2t:'Open 24 hours',w2s:'Emergency and paediatric critical care are available day and night, every day.',
-w3t:'Infant intensive care',w3s:'Specialised care for sick and premature newborns, with advanced equipment.',
-w4t:'Advanced operation theatre',w4s:'Safe ENT and minor surgical procedures, with a pharmacy and waiting halls on site.',
-dc_h:'Book appointments directly',dc_p:'Call or message us. Our team is happy to help.',dc1:'Appointments',dc2:'Emergency (24x7)',dc3:'WhatsApp',
-h_h:'Happy parents speak',h_cnt:'4.9 out of 5 based on 294 Google reviews',h_btn:'Read Google reviews',
-tp_h:'Health tips for parents',tp_p:'Simple guidance from our team. These tips do not replace a doctor\'s advice.',
-t1t:'Newborn jaundice',t1s:'Yellow skin or eyes is common in the first days of life. Keep feeding your baby often. See a doctor quickly if yellowing starts in the first 24 hours, spreads to the legs, or the baby is very sleepy or feeds poorly. Phototherapy treats it safely.',
-t2t:'Vaccination',t2s:'Vaccines protect children from serious illness and start at birth, continuing through childhood and adolescence. Keep your child\'s vaccination card safe, bring it to every visit, and ask us about any dose you may have missed.',
-t3t:'Fever care',t3s:'Give plenty of fluids and dress your child lightly. Do not give medicines without a doctor\'s advice. A fever in a baby under 3 months, fits, breathing difficulty, or a child who is very drowsy needs emergency care immediately.',
-tpn:'Not sure? Call 7013037907',ft_q:'Quick links',
-pr1t:'Newborn & infant care',pr1s:'Round-the-clock neonatal care with an infant intensive care unit.',
-pr2t:'Vaccination for every age',pr2s:'Safe, on-time vaccination for children and adolescents.',
-pr3t:'ENT & hearing care',pr3s:'Ear, nose and throat check-ups, endoscopy and hearing aid fitting.',
-pr4t:'24x7 Emergency',pr4s:'Paediatric emergency and critical care, day and night.'});
-Object.assign(T.te,{tb_em:'అత్యవసరం 24/7:',tb_ap:'అపాయింట్‌మెంట్:',tb_loc:'రామారావుపేట, తాడేపల్లిగూడెం',n_tips:'ఆరోగ్య చిట్కాలు',
-bk_h:'కన్సల్టేషన్ బుక్ చేయండి',bk_any:'అందుబాటులో ఉన్న వైద్యులు',
-w_h:'నియోకిడ్జ్‌ను ఎందుకు ఎంచుకోవాలి?',w_p:'మీ చిన్నారి కోసం ఎల్లప్పుడూ తెరిచే ఉండే పిల్లల ఆసుపత్రి.',
-w1t:'ఇద్దరు అంకితభావం గల వైద్యులు',w1s:'పిల్లల వైద్యులు-నియోనేటాలజిస్ట్ మరియు ENT, అనస్థీషియా, అత్యవసర వైద్యులు కలిసి పనిచేస్తారు.',
-w2t:'24 గంటలూ తెరిచే ఉంటుంది',w2s:'అత్యవసర మరియు పిల్లల క్రిటికల్ కేర్ రాత్రింబవళ్లు, ప్రతిరోజూ అందుబాటులో ఉంటాయి.',
-w3t:'ఇన్‌ఫాంట్ ఇంటెన్సివ్ కేర్',w3s:'అనారోగ్యంతో ఉన్న మరియు నెలలు నిండని నవజాత శిశువులకు ఆధునిక పరికరాలతో ప్రత్యేక సంరక్షణ.',
-w4t:'ఆధునిక ఆపరేషన్ థియేటర్',w4s:'సురక్షితమైన ENT మరియు చిన్న శస్త్రచికిత్సలు; ఫార్మసీ, వెయిటింగ్ హాళ్లు అందుబాటులో.',
-dc_h:'నేరుగా అపాయింట్‌మెంట్ బుక్ చేయండి',dc_p:'కాల్ చేయండి లేదా సందేశం పంపండి. మా బృందం సహాయం చేస్తుంది.',dc1:'అపాయింట్‌మెంట్',dc2:'అత్యవసరం (24x7)',dc3:'వాట్సాప్',
-h_h:'సంతోషించిన తల్లిదండ్రులు',h_cnt:'294 గూగుల్ రివ్యూల ఆధారంగా 5 లో 4.9',h_btn:'గూగుల్ రివ్యూలు చదవండి',
-tp_h:'తల్లిదండ్రులకు ఆరోగ్య చిట్కాలు',tp_p:'మా బృందం నుండి సులభమైన సూచనలు. ఇవి వైద్యుల సలహాకు ప్రత్యామ్నాయం కాదు.',
-t1t:'నవజాత శిశువుల కామెర్లు',t1s:'పుట్టిన మొదటి రోజుల్లో చర్మం, కళ్లు పసుపు రంగులో కనిపించడం సాధారణం. శిశువుకు తరచూ పాలు పట్టండి. మొదటి 24 గంటల్లోనే పసుపు రంగు మొదలైనా, కాళ్ల వరకు వ్యాపించినా, శిశువు చాలా నిద్రమత్తుగా ఉన్నా లేదా సరిగా తాగకపోయినా వెంటనే వైద్యుడిని కలవండి. ఫోటోథెరపీతో సురక్షితంగా చికిత్స చేయవచ్చు.',
-t2t:'టీకాలు',t2s:'టీకాలు పిల్లలను తీవ్రమైన వ్యాధుల నుండి కాపాడతాయి. ఇవి పుట్టినప్పటి నుండి మొదలై బాల్యం, కౌమారదశ వరకు కొనసాగుతాయి. టీకా కార్డును భద్రంగా ఉంచి ప్రతి సందర్శనకు తీసుకురండి. మిస్ అయిన డోసు గురించి మమ్మల్ని అడగండి.',
-t3t:'జ్వరం సంరక్షణ',t3s:'పుష్కలంగా ద్రవాలు ఇవ్వండి, పిల్లలకు తేలికపాటి దుస్తులు వేయండి. వైద్యుల సలహా లేకుండా మందులు ఇవ్వకండి. 3 నెలల లోపు శిశువుకు జ్వరం, ఫిట్స్, శ్వాస ఇబ్బంది లేదా చాలా మగతగా ఉంటే వెంటనే అత్యవసర చికిత్స అవసరం.',
-tpn:'సందేహమా? 7013037907 కు కాల్ చేయండి',ft_q:'త్వరిత లింకులు',
-pr1t:'నవజాత శిశు & శిశు సంరక్షణ',pr1s:'ఇన్‌ఫాంట్ ఇంటెన్సివ్ కేర్ యూనిట్‌తో 24 గంటల నియోనేటల్ కేర్.',
-pr2t:'ప్రతి వయసుకు టీకాలు',pr2s:'పిల్లలకు, టీనేజర్లకు సురక్షితమైన, సమయానికి టీకాలు.',
-pr3t:'ENT & వినికిడి సేవలు',pr3s:'చెవి, ముక్కు, గొంతు పరీక్షలు, ఎండోస్కోపీ, వినికిడి యంత్రం ఫిట్టింగ్.',
-pr4t:'24x7 అత్యవసర సేవ',pr4s:'పిల్లల అత్యవసర మరియు క్రిటికల్ కేర్, రాత్రింబవళ్లు.'});
+    // =========================================================================
+    // 3. LIVE CLINIC OP STATUS BADGE (IST Timezone Check)
+    // =========================================================================
+    function updateLiveClinicStatus() {
+      const badge = document.getElementById('live-status-badge');
+      if (!badge) return;
 
-// top bar + nav offset
-const tbar=document.querySelector('.topbar'),nv=document.querySelector('nav');
-const navPos=()=>{nv.style.top=Math.max(12,tbar.offsetHeight+10-scrollY)+'px'};addEventListener('scroll',navPos,{passive:true});addEventListener('resize',navPos);navPos();
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const ist = new Date(utc + 3600000 * 5.5);
+      const day = ist.getDay(); // 0 = Sun, 1..6 = Mon..Sat
+      const mins = ist.getHours() * 60 + ist.getMinutes();
 
-// looping photo strip (logo watermark on each photo)
-(()=>{const l=GAL.slice(0,12).map(([n])=>`<li class="wm"><img src="${src(n)}" alt="" loading="lazy"></li>`).join('');$('#pm').innerHTML=l+l})();
+      let isOpOpen = false;
+      if (day === 0) {
+        // Sunday: 11:00 AM (660) to 1:00 PM (780)
+        isOpOpen = mins >= 660 && mins < 780;
+      } else {
+        // Mon-Sat: 9:00 AM (540) to 2:00 PM (840) OR 6:00 PM (1080) to 8:00 PM (1200)
+        isOpOpen = (mins >= 540 && mins < 840) || (mins >= 1080 && mins < 1200);
+      }
 
-// looping promo banners
-const PR=[['Baby Care','pr1',' #about'],['Snap with Baby Parents 2','pr2','#contact'],['Advanced Equipment','pr3','#services'],['Hospital Entrance','pr4','#contact']];
-$('#promo').innerHTML=PR.map(([im,k,h],i)=>`<div class="ps${i?'':' on'}"><div class="tx"><h3 data-i="${k}t"></h3><p data-i="${k}s"></p><a class="btn" href="${h.trim()}" data-i="book2"></a></div><div class="im wm"><img src="${src(im)}" alt="" loading="lazy"></div></div>`).join('')+'<div class="pdots" id="pdots"></div>';
-let pi=0,pt;const pss=()=>document.querySelectorAll('.ps'),pds=()=>document.querySelectorAll('#pdots button');
-PR.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Banner '+(i+1));b.onclick=()=>{goP(i);clearInterval(pt);pt=setInterval(()=>goP(pi+1),5500)};$('#pdots').appendChild(b)});
-function goP(i){pi=(i+PR.length)%PR.length;pss().forEach((e,k)=>e.classList.toggle('on',k==pi));pds().forEach((e,k)=>e.classList.toggle('on',k==pi))}
-goP(0);pt=setInterval(()=>goP(pi+1),5500);
+      if (isOpOpen) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/25 border border-emerald-300/50 text-emerald-200 text-xs font-bold';
+        badge.textContent = currentLang === 'en'
+          ? '● OP Open Now • 24x7 Emergency Active'
+          : '● ప్రస్తుతం OP తెరిచి ఉంది • 24x7 ఎమర్జెన్సీ';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/25 border border-amber-300/50 text-amber-200 text-xs font-bold';
+        badge.textContent = currentLang === 'en'
+          ? '● 24x7 Emergency & NICU Open (OP Closed)'
+          : '● 24x7 ఎమర్జెన్సీ & NICU తెరిచి ఉంది';
+      }
+    }
 
-// happy parents looping photos
-(()=>{const L=['Snap with Baby Parents 1','Snap with Baby Parents 2','Baby Care'];const c=$('#ps2');L.forEach((n,i)=>{const im=new Image();im.src=src(n);im.alt='';if(!i)im.className='on';c.appendChild(im)});let k=0;setInterval(()=>{const m=c.querySelectorAll('img');m[k].classList.remove('on');k=(k+1)%m.length;m[k].classList.add('on')},4500)})();
+    // =========================================================================
+    // 4. WATERMARKED FACILITY SLIDESHOW (All 15 Facility & Clinical Photos)
+    // =========================================================================
+    const heroSlides = [
+      { file: 'Hospital Building.png', title: 'Hospital Building' },
+      { file: 'Hospital Entrance.png', title: 'Hospital Entrance' },
+      { file: 'Infant Intensive care 1.png', title: 'Infant Intensive Care (NICU)' },
+      { file: 'Advanced Operation Theater.png', title: 'Advanced Operation Theater' },
+      { file: 'Advanced Equipment.png', title: 'Advanced Equipment' },
+      { file: 'Treatment for Neonatal Jaundice.png', title: 'Treatment for Neonatal Jaundice' },
+      { file: 'Treatment with Advanced Equipment.png', title: 'Treatment with Advanced Equipment' },
+      { file: 'Baby Care.png', title: 'Baby Care' },
+      { file: 'Pharmacy.png', title: 'In-House Pharmacy' },
+      { file: 'Waiting hall 1.png', title: 'Waiting Hall 1' },
+      { file: 'Waiting Hall 2.png', title: 'Waiting Hall 2' },
+      { file: 'Waiting Hall 3.png', title: 'Waiting Hall 3' },
+      { file: 'Snap with Baby Parents 1.png', title: 'Snap with Baby & Parents 1' },
+      { file: 'Snap with Baby Parents 2.png', title: 'Snap with Baby & Parents 2' },
+      { file: 'O.P. File.png', title: 'O.P. File & Records' }
+    ];
 
-// booking bar -> WhatsApp
-$('#bkbar').onsubmit=e=>{e.preventDefault();const d=$('#bd').value;const m=`${T[lang].wa}\n${lang=='en'?'Name':'పేరు'}: ${$('#bn').value}\n${lang=='en'?'Mobile':'మొబైల్'}: ${$('#bp').value}\n${d=='any'?'':'Dr: '+d}`;open('https://wa.me/917013037907?text='+encodeURIComponent(m),'_blank')};
+    let currentHeroSlide = 0;
+    let heroAutoTimer = null;
 
-// scroll reveal
-document.querySelectorAll('section .wrap > *, .promo .wrap').forEach(e=>e.classList.add('rv'));
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+    function renderHeroSlide(index) {
+      currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
+      const slide = heroSlides[currentHeroSlide];
+      const img = document.getElementById('hero-slide-img');
+      const caption = document.getElementById('hero-slide-caption');
+      const counter = document.getElementById('hero-slide-counter');
+      const dotsContainer = document.getElementById('hero-slide-dots');
 
-goV(0);render();restart();
-</script>
+      img.src = slide.file;
+      img.alt = `${slide.title} — NEOKIDZ HOSPITAL`;
+      img.onerror = function () { handleImageFallback(this, slide.title); };
+      caption.textContent = slide.title;
+      counter.textContent = `${currentHeroSlide + 1} / ${heroSlides.length}`;
+
+      dotsContainer.innerHTML = heroSlides.map((_, idx) => `
+        <button
+          onclick="goToHeroSlide(${idx})"
+          aria-label="Go to slide ${idx + 1}"
+          class="h-2 rounded-full transition-all ${idx === currentHeroSlide ? 'w-5 bg-white' : 'w-2 bg-purple-300/50 hover:bg-purple-200'}"
+        ></button>
+      `).join('');
+    }
+
+    function changeHeroSlide(step) {
+      renderHeroSlide(currentHeroSlide + step);
+      resetHeroAutoTimer();
+    }
+
+    function goToHeroSlide(idx) {
+      renderHeroSlide(idx);
+      resetHeroAutoTimer();
+    }
+
+    function resetHeroAutoTimer() {
+      if (heroAutoTimer) clearInterval(heroAutoTimer);
+      heroAutoTimer = setInterval(() => {
+        renderHeroSlide(currentHeroSlide + 1);
+      }, 4500);
+    }
+
+    // =========================================================================
+    // 5. COMPLETE SERVICES, TREATMENTS, SURGERY & FACILITIES DATA
+    // =========================================================================
+    const serviceCategories = [
+      { id: 'all', en: 'All (76)', te: 'అన్నీ (76)' },
+      { id: 'emergency', en: '24/7 Emergency & NICU', te: '24/7 ఎమర్జెన్సీ & NICU' },
+      { id: 'pediatric', en: 'Pediatric & Newborn Care', te: 'చిన్నపిల్లల & నవజాత శిశు వైద్యం' },
+      { id: 'ent', en: 'ENT & Hearing Care', te: 'ENT & వినికిడి వైద్యం' },
+      { id: 'surgery', en: 'Surgery & Procedures', te: 'శస్త్రచికిత్సలు & ప్రొసీజర్స్' },
+      { id: 'diagnostics', en: 'Diagnostics & Counselling', te: 'పరీక్షలు & కౌన్సెలింగ్' },
+      { id: 'facilities', en: 'Hospital Facilities', te: 'ఆసుపత్రి సదుపాయాలు' }
+    ];
+
+    let activeServiceCat = 'all';
+
+    const allServices = [
+      // Services
+      { name: 'Pediatric Care', cat: 'pediatric', type: 'Service' },
+      { name: 'Blood Pressure Check-Up', cat: 'diagnostics', type: 'Service' },
+      { name: 'Thyroid Care', cat: 'diagnostics', type: 'Service' },
+      { name: 'Diagnostic Services', cat: 'diagnostics', type: 'Service' },
+      { name: 'Preoperative Care', cat: 'surgery', type: 'Service' },
+      { name: 'Bandaging', cat: 'surgery', type: 'Service' },
+      { name: 'Nutrition Counselling', cat: 'diagnostics', type: 'Service' },
+      { name: '24 Hours Centralised Oxygen', cat: 'emergency', type: 'Service' },
+      { name: 'Open 24x7', cat: 'emergency', type: 'Service' },
+      { name: 'Vaccination', cat: 'pediatric', type: 'Service' },
+      { name: 'Blood Sample Collection', cat: 'diagnostics', type: 'Service' },
+      { name: 'Growth Monitoring', cat: 'pediatric', type: 'Service' },
+      { name: 'Neonatology Care', cat: 'pediatric', type: 'Service' },
+      { name: '24 Hours Sample Collection', cat: 'diagnostics', type: 'Service' },
+      { name: 'Ear Cleaning', cat: 'ent', type: 'Service' },
+      { name: '24 Hours In-House Consultants', cat: 'emergency', type: 'Service' },
+      { name: 'Nursing Care', cat: 'pediatric', type: 'Service' },
+      { name: 'Children Eyecare', cat: 'pediatric', type: 'Service' },
+      { name: 'Lactation Counselling', cat: 'diagnostics', type: 'Service' },
+      { name: 'Child Counselling', cat: 'diagnostics', type: 'Service' },
+      { name: 'Ear Piercing', cat: 'ent', type: 'Service' },
+      { name: 'De-Worming', cat: 'pediatric', type: 'Service' },
+      { name: 'Emergency Service', cat: 'emergency', type: 'Service' },
+      { name: '24 Hours Emergency Service', cat: 'emergency', type: 'Service' },
+      { name: 'Behavioral Counselling', cat: 'diagnostics', type: 'Service' },
+      { name: 'Pediatric & Adolescent Vaccination', cat: 'pediatric', type: 'Service' },
+      { name: 'Ent Checkup (General)', cat: 'ent', type: 'Service' },
+      { name: 'Infant & Child Nutrition', cat: 'pediatric', type: 'Service' },
+      { name: '24/7 Paediatric Critical Care Emergency Services', cat: 'emergency', type: 'Service' },
+      { name: '24/7 Neonatal Care Services', cat: 'emergency', type: 'Service' },
+      { name: 'Ent Examination', cat: 'ent', type: 'Service' },
+      { name: 'Baby Nutrition', cat: 'pediatric', type: 'Service' },
+      { name: 'Child Adolescent', cat: 'pediatric', type: 'Service' },
+      { name: 'Prescription And Medication', cat: 'diagnostics', type: 'Service' },
+      { name: 'Preventive Health Check', cat: 'diagnostics', type: 'Service' },
+      { name: 'Routine Health Checkup', cat: 'diagnostics', type: 'Service' },
+      { name: 'Habit Correction', cat: 'diagnostics', type: 'Service' },
+      { name: 'Digital Hearing Aid Trail & Fitting', cat: 'ent', type: 'Service' },
+      { name: 'Delayed speech and language development', cat: 'ent', type: 'Service' },
+      { name: 'Provides Hearing Aid', cat: 'ent', type: 'Service' },
+      { name: 'Ear Microscopy', cat: 'ent', type: 'Service' },
+      { name: 'Hearing Aid Counselling', cat: 'ent', type: 'Service' },
+      { name: 'General Check up', cat: 'diagnostics', type: 'Service' },
+      { name: 'Hearing Aid Fitting Service', cat: 'ent', type: 'Service' },
+      { name: 'Neonatal Nursing', cat: 'pediatric', type: 'Service' },
+      { name: 'Newborn Check-Up', cat: 'pediatric', type: 'Service' },
+      { name: 'Diet Counselling For Children', cat: 'diagnostics', type: 'Service' },
+      { name: 'Growth Assessment', cat: 'pediatric', type: 'Service' },
+      { name: 'Neonatal Counselling', cat: 'diagnostics', type: 'Service' },
+      { name: 'Neonatal Illness & Sick New Born Care', cat: 'emergency', type: 'Service' },
+      { name: 'New Born Mother Counseling', cat: 'diagnostics', type: 'Service' },
+      { name: 'Neuro-development of Premature Babies', cat: 'pediatric', type: 'Service' },
+      { name: 'Pediatric Surgical Consultation', cat: 'surgery', type: 'Service' },
+      { name: 'Post Operative Care', cat: 'surgery', type: 'Service' },
+      { name: 'Adeno Tonsillectomy', cat: 'surgery', type: 'Service' },
+      { name: 'Epidural Test Dose', cat: 'surgery', type: 'Service' },
+      { name: 'Blood Transfusion', cat: 'emergency', type: 'Service' },
+      { name: 'Biopsy', cat: 'surgery', type: 'Service' },
+      { name: 'Foreign Body Removal', cat: 'surgery', type: 'Service' },
+      { name: 'Tubectomy', cat: 'surgery', type: 'Service' },
+      { name: 'Endoscopy', cat: 'ent', type: 'Service' },
+      { name: 'Small Surgical Procedures', cat: 'surgery', type: 'Service' },
+      { name: 'Castration', cat: 'surgery', type: 'Service' },
+      { name: 'Earlobe Repair', cat: 'surgery', type: 'Service' },
+      { name: 'ENT Endoscopy', cat: 'ent', type: 'Service' },
+      { name: 'Video Endoscopy', cat: 'ent', type: 'Service' },
+      { name: 'Ear Endoscopy', cat: 'ent', type: 'Service' },
+      { name: 'Tongue Tie Release', cat: 'surgery', type: 'Service' },
+      // Treatments
+      { name: 'Viral Fever', cat: 'pediatric', type: 'Treatment' },
+      { name: 'Pediatric Wound Dressing', cat: 'surgery', type: 'Treatment' },
+      { name: 'Pediatric Wound Debridement', cat: 'surgery', type: 'Treatment' },
+      // Surgery
+      { name: 'Pediatric Otolaryngology', cat: 'surgery', type: 'Surgery' },
+      // Facilities
+      { name: 'Common Bathroom', cat: 'facilities', type: 'Facility' },
+      { name: 'Wheel Chair Accessible In Car Parking', cat: 'facilities', type: 'Facility' },
+      { name: 'Wheel Chair Accessible Entrance And Exit', cat: 'facilities', type: 'Facility' },
+      { name: 'Parking Available', cat: 'facilities', type: 'Facility' }
+    ];
+
+    function renderServiceTabs() {
+      const container = document.getElementById('service-tabs');
+      container.innerHTML = serviceCategories.map(cat => {
+        const isActive = cat.id === activeServiceCat;
+        return `
+          <button
+            onclick="selectServiceCategory('${cat.id}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+              isActive
+                ? 'bg-brand-dark text-white shadow-sm'
+                : 'bg-white text-slate-700 hover:bg-brand-light border border-purple-100'
+            }"
+          >
+            ${currentLang === 'en' ? cat.en : cat.te}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectServiceCategory(catId) {
+      activeServiceCat = catId;
+      renderServiceTabs();
+      renderServices();
+    }
+
+    function renderServices() {
+      const query = (document.getElementById('service-search').value || '').trim().toLowerCase();
+      const grid = document.getElementById('services-grid');
+      const countEl = document.getElementById('service-count');
+
+      const filtered = allServices.filter(item => {
+        const matchesCat = activeServiceCat === 'all' || item.cat === activeServiceCat;
+        const matchesSearch = item.name.toLowerCase().includes(query) || item.type.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 bg-brand-lightest rounded-2xl border border-purple-100 text-slate-600 text-sm">
+            No matching services found. Try clearing your search filter.
+          </div>
+        `;
+        return;
+      }
+
+      const typeBadgeColors = {
+        Service: 'bg-brand-light text-brand-primary',
+        Treatment: 'bg-emerald-100 text-emerald-800',
+        Surgery: 'bg-amber-100 text-amber-800',
+        Facility: 'bg-purple-200 text-brand-deepest'
+      };
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="p-3.5 rounded-2xl bg-brand-lightest/80 hover:bg-brand-light/70 border border-purple-100 flex items-center justify-between gap-2 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-brand-primary shrink-0"></span>
+            <span class="text-sm font-semibold text-slate-800 truncate" title="${item.name}">${item.name}</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${typeBadgeColors[item.type] || 'bg-brand-light text-brand-primary'}">
+            ${item.type}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. "OUR VEDIO" SLIDESHOW (All 8 Videos from File Manager, Vedio 5 as .webm)
+    // =========================================================================
+    const hospitalVideos = [
+      { file: 'Vedio 1.mp4', type: 'video/mp4', label: 'Vedio 1 (MP4)' },
+      { file: 'Vedio 2.mp4', type: 'video/mp4', label: 'Vedio 2 (MP4)' },
+      { file: 'Vedio 3.mp4', type: 'video/mp4', label: 'Vedio 3 (MP4)' },
+      { file: 'Vedio 4.mp4', type: 'video/mp4', label: 'Vedio 4 (MP4)' },
+      { file: 'Vedio 5.webm', type: 'video/webm', label: 'Vedio 5 (WEBM)' },
+      { file: 'Vedio 6.mp4', type: 'video/mp4', label: 'Vedio 6 (MP4)' },
+      { file: 'Vedio 7.mp4', type: 'video/mp4', label: 'Vedio 7 (MP4)' },
+      { file: 'Vedio 8.mp4', type: 'video/mp4', label: 'Vedio 8 (MP4)' }
+    ];
+
+    let currentVideoIdx = 0;
+
+    function renderVideoSlide(index) {
+      currentVideoIdx = (index + hospitalVideos.length) % hospitalVideos.length;
+      const vidObj = hospitalVideos[currentVideoIdx];
+      const videoEl = document.getElementById('main-video-player');
+      const sourceEl = document.getElementById('main-video-source');
+      const labelEl = document.getElementById('video-slide-label');
+      const counterEl = document.getElementById('video-counter');
+      const pillsEl = document.getElementById('video-pills');
+
+      videoEl.pause();
+      sourceEl.src = vidObj.file;
+      sourceEl.type = vidObj.type;
+      videoEl.load();
+
+      labelEl.textContent = vidObj.label;
+      counterEl.textContent = `${currentVideoIdx + 1} / ${hospitalVideos.length}`;
+
+      pillsEl.innerHTML = hospitalVideos.map((v, idx) => `
+        <button
+          onclick="renderVideoSlide(${idx})"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+            idx === currentVideoIdx
+              ? 'bg-white text-brand-deepest shadow'
+              : 'bg-white/10 text-purple-200 hover:bg-white/20'
+          }"
+        >
+          Vedio ${idx + 1}
+        </button>
+      `).join('');
+    }
+
+    function changeVideoSlide(step) {
+      renderVideoSlide(currentVideoIdx + step);
+    }
+
+    // =========================================================================
+    // 7. COMPLETE PHOTO GALLERY (All 18 Images from File Manager + Lightbox)
+    // =========================================================================
+    const galleryItems = [
+      { file: 'Hospital Building.png', title: 'Hospital Building', cat: 'Infrastructure' },
+      { file: 'Hospital Entrance.png', title: 'Hospital Entrance', cat: 'Infrastructure' },
+      { file: 'Infant Intensive care 1.png', title: 'Infant Intensive care 1', cat: 'Clinical & NICU' },
+      { file: 'Advanced Operation Theater.png', title: 'Advanced Operation Theater', cat: 'Clinical & NICU' },
+      { file: 'Advanced Equipment.png', title: 'Advanced Equipment', cat: 'Clinical & NICU' },
+      { file: 'Treatment for Neonatal Jaundice.png', title: 'Treatment for Neonatal Jaundice', cat: 'Clinical & NICU' },
+      { file: 'Treatment with Advanced Equipment.png', title: 'Treatment with Advanced Equipment', cat: 'Clinical & NICU' },
+      { file: 'Baby Care.png', title: 'Baby Care', cat: 'Clinical & NICU' },
+      { file: 'Pharmacy.png', title: 'Pharmacy', cat: 'Infrastructure' },
+      { file: 'Waiting hall 1.png', title: 'Waiting hall 1', cat: 'Infrastructure' },
+      { file: 'Waiting Hall 2.png', title: 'Waiting Hall 2', cat: 'Infrastructure' },
+      { file: 'Waiting Hall 3.png', title: 'Waiting Hall 3', cat: 'Infrastructure' },
+      { file: 'Snap with Baby Parents 1.png', title: 'Snap with Baby Parents 1', cat: 'Happy Moments' },
+      { file: 'Snap with Baby Parents 2.png', title: 'Snap with Baby Parents 2', cat: 'Happy Moments' },
+      { file: 'O.P. File.png', title: 'O.P. File', cat: 'Infrastructure' },
+      { file: 'DR. Sneha Reddy.png', title: 'DR. Sneha Reddy', cat: 'Doctors' },
+      { file: 'Dr. Madhu Chaitanya.png', title: 'Dr. Madhu Chaitanya', cat: 'Doctors' },
+      { file: 'Neokidz hospital logo.jpg', title: 'Neokidz hospital logo', cat: 'Brand' }
+    ];
+
+    let activeGalleryCat = 'All';
+
+    function renderGalleryFilters() {
+      const cats = ['All', 'Infrastructure', 'Clinical & NICU', 'Doctors', 'Happy Moments', 'Brand'];
+      const container = document.getElementById('gallery-filters');
+      container.innerHTML = cats.map(c => `
+        <button
+          onclick="setGalleryFilter('${c}')"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+            activeGalleryCat === c
+              ? 'bg-brand-dark text-white shadow'
+              : 'bg-white text-slate-700 hover:bg-brand-light border border-purple-100'
+          }"
+        >
+          ${c}
+        </button>
+      `).join('');
+    }
+
+    function setGalleryFilter(cat) {
+      activeGalleryCat = cat;
+      renderGalleryFilters();
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const items = activeGalleryCat === 'All'
+        ? galleryItems
+        : galleryItems.filter(i => i.cat === activeGalleryCat);
+
+      grid.innerHTML = items.map(item => `
+        <div
+          onclick="openLightbox('${item.file.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}', '${item.cat}')"
+          class="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-purple-100 shadow-sm hover:shadow-xl transition flex flex-col"
+        >
+          <div class="relative aspect-[4/3] bg-brand-light overflow-hidden">
+            <img
+              src="${item.file}"
+              alt="${item.title}"
+              loading="lazy"
+              onerror="handleImageFallback(this, '${item.title.replace(/'/g, "\\'")}')"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            />
+            <!-- Subtle Corner Watermark -->
+            <div class="watermark-pill absolute bottom-2 right-2 px-2 py-0.5 rounded-lg flex items-center gap-1">
+              <span class="text-[9px] font-bold text-white">NEOKIDZ HOSPITAL</span>
+            </div>
+          </div>
+          <div class="p-3 flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-brand-deepest truncate">${item.title}</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-light text-brand-primary shrink-0">${item.cat}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLightbox(file, title, cat) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      img.src = file;
+      img.alt = title;
+      img.onerror = function () { handleImageFallback(this, title); };
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-cat').textContent = cat;
+      modal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 8. GENERAL FAQS (BILINGUAL ENGLISH & TELUGU)
+    // =========================================================================
+    const faqsData = [
+      {
+        q_en: 'What are the OP consultation timings and is emergency care available 24/7?',
+        a_en: 'Regular OP consultations are available Monday to Saturday from 9:00 AM to 2:00 PM and 6:00 PM to 8:00 PM, and on Sundays from 11:00 AM to 1:00 PM. Our Pediatric & Neonatal Intensive Care (NICU), Oxygen, Sample Collection, and Emergency Services operate 24x7.',
+        q_te: 'OP సంప్రదింపు సమయాలు ఏమిటి? అత్యవసర సేవలు 24/7 అందుబాటులో ఉంటాయా?',
+        a_te: 'సోమవారం నుండి శనివారం వరకు ఉదయం 9:00 – మధ్యాహ్నం 2:00 & సాయంత్రం 6:00 – రాత్రి 8:00 వరకు, మరియు ఆదివారం ఉదయం 11:00 – మధ్యాహ్నం 1:00 వరకు OP సేవలు ఉంటాయి. NICU, ఆక్సిజన్, శాంపిల్ కలెక్షన్ మరియు అత్యవసర సేవలు 24x7 అందుబాటులో ఉంటాయి.'
+      },
+      {
+        q_en: 'How can I book an appointment with Dr. R.D.M. Sneha Reddy or Dr. M. Madhu Chaitanya?',
+        a_en: 'You can book an appointment instantly by calling or messaging us on WhatsApp at +91 7013037907, or by visiting the hospital reception at Ramarao Peta, Tadepalligudem.',
+        q_te: 'డాక్టర్ R.D.M. స్నేహ రెడ్డి గారు లేదా డాక్టర్ M. మధు చైతన్య గారి అపాయింట్‌మెంట్ ఎలా బుక్ చేసుకోవాలి?',
+        a_te: 'మీరు +91 7013037907 నంబర్‌కు కాల్ చేయడం ద్వారా లేదా వాట్సాప్ మెసేజ్ పంపడం ద్వారా సులభంగా అపాయింట్‌మెంట్ బుక్ చేసుకోవచ్చు.'
+      },
+      {
+        q_en: 'What newborn, vaccination, and ENT services are available at NEOKIDZ HOSPITAL?',
+        a_en: 'We offer comprehensive NICU care, newborn jaundice treatment, premature baby neuro-development follow-up, complete childhood & adolescent vaccination schedules, pediatric & adult ENT endoscopy, ear microscopy, adeno-tonsillectomy, tongue-tie release, and digital hearing aid trial & fitting.',
+        q_te: 'నియోకిడ్జ్ ఆసుపత్రిలో నవజాత శిశువులు, టీకాలు మరియు ENT సేవలు ఏవి అందుబాటులో ఉన్నాయి?',
+        a_te: 'మా వద్ద NICU చికిత్స, నవజాత శిశువుల కామెర్ల చికిత్స, పిల్లల టీకాలు, ENT ఎండోస్కోపీ, ఇయర్ మైక్రోస్కోపీ, అడినో-టాన్సిలెక్టమీ, టంగ్-టై రిలీజ్ మరియు డిజిటల్ హియరింగ్ ఎయిడ్ ఫిట్టింగ్ సేవలు అందుబాటులో ఉన్నాయి.'
+      },
+      {
+        q_en: 'Is the hospital wheelchair accessible with parking facilities?',
+        a_en: 'Yes. NEOKIDZ HOSPITAL has 19 dedicated inpatient beds, an in-house pharmacy, common restrooms, dedicated parking, and wheelchair-accessible parking, entrance, and exit.',
+        q_te: 'ఆసుపత్రిలో వీల్‌చైర్ సదుపాయం మరియు పార్కింగ్ ఉన్నాయా?',
+        a_te: 'అవును. 19 పడకలు, ఇన్-హౌస్ ఫార్మసీ, పార్కింగ్ మరియు వీల్‌చైర్ యాక్సెసిబుల్ పార్కింగ్, ఎంట్రన్స్ & ఎగ్జిట్ సదుపాయాలు అందుబాటులో ఉన్నాయి.'
+      }
+    ];
+
+    function renderFaqs() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = faqsData.map((item, idx) => `
+        <details class="group bg-white rounded-2xl border border-purple-100 shadow-sm overflow-hidden" ${idx === 0 ? 'open' : ''}>
+          <summary class="cursor-pointer list-none p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-brand-deepest text-sm sm:text-base hover:bg-brand-lightest transition">
+            <span>${currentLang === 'en' ? item.q_en : item.q_te}</span>
+            <span class="w-7 h-7 rounded-full bg-brand-light text-brand-primary flex items-center justify-center shrink-0 group-open:rotate-45 transition">+</span>
+          </summary>
+          <div class="px-4 sm:px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-purple-50 pt-3">
+            ${currentLang === 'en' ? item.a_en : item.a_te}
+          </div>
+        </details>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      updateLiveClinicStatus();
+      setInterval(updateLiveClinicStatus, 60000);
+
+      renderHeroSlide(0);
+      resetHeroAutoTimer();
+
+      renderServiceTabs();
+      renderServices();
+
+      renderVideoSlide(0);
+
+      renderGalleryFilters();
+      renderGallery();
+
+      renderFaqs();
+    });
+  </script>
 </body>
 </html>
