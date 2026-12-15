@@ -1437,6 +1437,37 @@
       } catch (e) { console.error('FAQs init error:', e); }
     }
 
+    // =========================================================================
+    // 6. VIDEO SLIDESHOW (8 videos, player sized exactly to each video - no black bars)
+    // =========================================================================
+    const hospitalVideos = [
+      { file: 'Vedio 1.mp4',  type: 'video/mp4',  label: 'Vedio 1' },
+      { file: 'Vedio 2.mp4',  type: 'video/mp4',  label: 'Vedio 2' },
+      { file: 'Vedio 3.mp4',  type: 'video/mp4',  label: 'Vedio 3' },
+      { file: 'Vedio 4.mp4',  type: 'video/mp4',  label: 'Vedio 4' },
+      { file: 'Vedio 5.webm', type: 'video/webm', label: 'Vedio 5' },
+      { file: 'Vedio 6.mp4',  type: 'video/mp4',  label: 'Vedio 6' },
+      { file: 'Vedio 7.mp4',  type: 'video/mp4',  label: 'Vedio 7' },
+      { file: 'Vedio 8.mp4',  type: 'video/mp4',  label: 'Vedio 8' }
+    ];
+    let currentVideoIdx = 0;
+
+    function fitVideoToIntrinsicSize() {
+      const v = document.getElementById('main-video-player');
+      if (!v || !v.videoWidth || !v.videoHeight) return;
+      const box = v.closest('.flex-col') || v.parentElement;
+      const availW = Math.max(160, (box ? box.clientWidth : window.innerWidth) - 4);
+      const maxH = window.innerHeight * 0.75;
+      const ratio = v.videoWidth / v.videoHeight;
+      const w = Math.min(availW, maxH * ratio, v.videoWidth);
+      v.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight;
+      v.style.width = Math.round(w) + 'px';
+      v.style.height = 'auto';
+      v.style.maxWidth = '100%';
+      v.style.maxHeight = 'none';
+    }
+    window.addEventListener('resize', fitVideoToIntrinsicSize);
+
     function renderVideoSlide(index) {
       currentVideoIdx = (index + hospitalVideos.length) % hospitalVideos.length;
       const vidObj = hospitalVideos[currentVideoIdx];
@@ -1447,6 +1478,7 @@
       const pillsEl = document.getElementById('video-pills');
 
       videoEl.pause();
+      videoEl.style.width = 'auto';
       sourceEl.src = encodeURI(vidObj.file);
       sourceEl.type = vidObj.type;
       videoEl.onloadedmetadata = fitVideoToIntrinsicSize;
@@ -1600,74 +1632,6 @@
 
     function closeLightbox() {
       document.getElementById('lightbox-modal').classList.add('hidden');
-    }
-
-    // =========================================================================
-    // 8. GENERAL FAQS (BILINGUAL ENGLISH & TELUGU)
-    // =========================================================================
-    const faqsData = [
-      {
-        q_en: 'What are the OP consultation timings and is emergency care available 24/7?',
-        a_en: 'Regular OP consultations are available Monday to Saturday from 9:00 AM to 2:00 PM and 6:00 PM to 8:00 PM, and on Sundays from 11:00 AM to 1:00 PM. Our Pediatric & Neonatal Intensive Care (NICU), Oxygen, Sample Collection, and Emergency Services operate 24x7.',
-        q_te: 'OP సంప్రదింపు సమయాలు ఏమిటి? అత్యవసర సేవలు 24/7 అందుబాటులో ఉంటాయా?',
-        a_te: 'సోమవారం నుండి శనివారం వరకు ఉదయం 9:00 – మధ్యాహ్నం 2:00 & సాయంత్రం 6:00 – రాత్రి 8:00 వరకు, మరియు ఆదివారం ఉదయం 11:00 – మధ్యాహ్నం 1:00 వరకు OP సేవలు ఉంటాయి. NICU, ఆక్సిజన్, శాంపిల్ కలెక్షన్ మరియు అత్యవసర సేవలు 24x7 అందుబాటులో ఉంటాయి.'
-      },
-      {
-        q_en: 'How can I book an appointment with Dr. R.D.M. Sneha Reddy or Dr. M. Madhu Chaitanya?',
-        a_en: 'You can book an appointment instantly by calling or messaging us on WhatsApp at +91 7013037907, or by visiting the hospital reception at Ramarao Peta, Tadepalligudem.',
-        q_te: 'డాక్టర్ R.D.M. స్నేహ రెడ్డి గారు లేదా డాక్టర్ M. మధు చైతన్య గారి అపాయింట్‌మెంట్ ఎలా బుక్ చేసుకోవాలి?',
-        a_te: 'మీరు +91 7013037907 నంబర్‌కు కాల్ చేయడం ద్వారా లేదా వాట్సాప్ మెసేజ్ పంపడం ద్వారా సులభంగా అపాయింట్‌మెంట్ బుక్ చేసుకోవచ్చు.'
-      },
-      {
-        q_en: 'What newborn, vaccination, and ENT services are available at NEOKIDZ HOSPITAL?',
-        a_en: 'We offer comprehensive NICU care, newborn jaundice treatment, premature baby neuro-development follow-up, complete childhood & adolescent vaccination schedules, pediatric & adult ENT endoscopy, ear microscopy, adeno-tonsillectomy, tongue-tie release, and digital hearing aid trial & fitting.',
-        q_te: 'నియోకిడ్జ్ ఆసుపత్రిలో నవజాత శిశువులు, టీకాలు మరియు ENT సేవలు ఏవి అందుబాటులో ఉన్నాయి?',
-        a_te: 'మా వద్ద NICU చికిత్స, నవజాత శిశువుల కామెర్ల చికిత్స, పిల్లల టీకాలు, ENT ఎండోస్కోపీ, ఇయర్ మైక్రోస్కోపీ, అడినో-టాన్సిలెక్టమీ, టంగ్-టై రిలీజ్ మరియు డిజిటల్ హియరింగ్ ఎయిడ్ ఫిట్టింగ్ సేవలు అందుబాటులో ఉన్నాయి.'
-      },
-      {
-        q_en: 'Is the hospital wheelchair accessible with parking facilities?',
-        a_en: 'Yes. NEOKIDZ HOSPITAL has 19 dedicated inpatient beds, an in-house pharmacy, common restrooms, dedicated parking, and wheelchair-accessible parking, entrance, and exit.',
-        q_te: 'ఆసుపత్రిలో వీల్‌చైర్ సదుపాయం మరియు పార్కింగ్ ఉన్నాయా?',
-        a_te: 'అవును. 19 పడకలు, ఇన్-హౌస్ ఫార్మసీ, పార్కింగ్ మరియు వీల్‌చైర్ యాక్సెసిబుల్ పార్కింగ్, ఎంట్రన్స్ & ఎగ్జిట్ సదుపాయాలు అందుబాటులో ఉన్నాయి.'
-      }
-    ];
-
-    function renderFaqs() {
-      const list = document.getElementById('faq-list');
-      list.innerHTML = faqsData.map((item, idx) => `
-        <details class="group bg-white rounded-2xl border border-purple-100 shadow-sm overflow-hidden" ${idx === 0 ? 'open' : ''}>
-          <summary class="cursor-pointer list-none p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-brand-deepest text-sm sm:text-base hover:bg-brand-lightest transition">
-            <span>${currentLang === 'en' ? item.q_en : item.q_te}</span>
-            <span class="w-7 h-7 rounded-full bg-brand-light text-brand-primary flex items-center justify-center shrink-0 group-open:rotate-45 transition">+</span>
-          </summary>
-          <div class="px-4 sm:px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-purple-50 pt-3">
-            ${currentLang === 'en' ? item.a_en : item.a_te}
-          </div>
-        </details>
-      `).join('');
-    }
-
-    // =========================================================================
-    // 9. INITIALIZATION ON WINDOW LOAD
-    // =========================================================================
-    function initPage() {
-      const yearEl = document.getElementById('current-year');
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-      updateLiveClinicStatus();
-      setInterval(updateLiveClinicStatus, 60000);
-
-      renderHeroSlide(0);
-      resetHeroAutoTimer();
-
-      renderServicesAccordion();
-
-      renderVideoSlide(0);
-
-      renderGalleryFilters();
-      renderGallery();
-
-      renderFaqs();
     }
 
     if (document.readyState === 'loading') {
