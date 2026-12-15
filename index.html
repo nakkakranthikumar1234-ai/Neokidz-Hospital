@@ -834,12 +834,45 @@
 
   <script>
     // =========================================================================
-    // 1. IMAGE FALLBACK HELPER
+    // 1. IMAGE FALLBACK HELPER & LIVE CLINIC STATUS
     // =========================================================================
     function handleImageFallback(imgEl, label) {
       imgEl.onerror = null;
       const encoded = encodeURIComponent(label || 'NEOKIDZ HOSPITAL');
       imgEl.src = `https://placehold.co/800x600/4C1D95/F3E8FF?text=${encoded}`;
+    }
+
+    function updateLiveClinicStatus() {
+      const badge = document.getElementById('live-status-badge');
+      if (!badge) return;
+
+      const now = new Date();
+      // Convert to IST (UTC+5:30)
+      const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const istDate = new Date(utcMs + (5.5 * 3600000));
+      const day = istDate.getDay(); // 0 = Sun, 1..6 = Mon..Sat
+      const totalMins = istDate.getHours() * 60 + istDate.getMinutes();
+
+      let isOpOpen = false;
+      if (day === 0) {
+        // Sunday: 11:00 AM (660) - 1:00 PM (780)
+        isOpOpen = totalMins >= 660 && totalMins < 780;
+      } else {
+        // Mon-Sat: 9:00 AM (540) - 2:00 PM (840) OR 6:00 PM (1080) - 8:00 PM (1200)
+        isOpOpen = (totalMins >= 540 && totalMins < 840) || (totalMins >= 1080 && totalMins < 1200);
+      }
+
+      if (isOpOpen) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-300/40 text-emerald-200 text-xs font-bold';
+        badge.textContent = currentLang === 'en'
+          ? '● OP Open Now • 24x7 Emergency Active'
+          : '● OP తెరిచి ఉంది • 24x7 అత్యవసర సేవలు అందుబాటులో';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-300/40 text-amber-200 text-xs font-bold';
+        badge.textContent = currentLang === 'en'
+          ? '● OP Closed • 24x7 NICU & Emergency Open'
+          : '● OP మూసివేయబడింది • 24x7 NICU & అత్యవసర సేవలు తెరిచి ఉన్నాయి';
+      }
     }
 
     // =========================================================================
@@ -1102,110 +1135,110 @@
         title_en: 'Pediatric & Neonatal Care',
         title_te: 'చిన్నపిల్లల & నవజాత శిశువుల (NICU) వైద్యం',
         items: [
-          'Pediatric Care',
-          'Neonatology Care',
-          '24/7 Paediatric Critical Care Emergency Services',
-          '24/7 Neonatal Care Services',
-          'Neonatal Nursing',
-          'Newborn Check-Up',
-          'Neonatal Counselling',
-          'Neonatal Illness & Sick New Born Care',
-          'New Born Mother Counseling',
-          'Neuro-development of Premature Babies',
-          'Growth Monitoring',
-          'Growth Assessment',
-          'Vaccination',
-          'Pediatric & Adolescent Vaccination',
-          'Infant & Child Nutrition',
-          'Baby Nutrition',
-          'Nutrition Counselling',
-          'Diet Counselling For Children',
-          'Lactation Counselling',
-          'Child Counselling',
-          'Behavioral Counselling',
-          'Habit Correction',
-          'Child Adolescent',
-          'Children Eyecare',
-          'De-Worming',
-          'Delayed speech and language development',
-          'Viral Fever (Treatment)',
-          'Pediatric Wound Dressing',
-          'Pediatric Wound Debridement',
-          'Routine Health Checkup',
-          'Preventive Health Check'
+          { en: 'Pediatric Care', te: 'చిన్నపిల్లల వైద్యం (Pediatric Care)' },
+          { en: 'Neonatology Care', te: 'నవజాత శిశువుల వైద్యం (Neonatology Care)' },
+          { en: '24/7 Paediatric Critical Care Emergency Services', te: '24/7 పిల్లల క్రిటికల్ కేర్ అత్యవసర సేవలు' },
+          { en: '24/7 Neonatal Care Services', te: '24/7 నవజాత శిశువుల సంరక్షణ సేవలు' },
+          { en: 'Neonatal Nursing', te: 'నవజాత శిశువుల నర్సింగ్ సేవలు' },
+          { en: 'Newborn Check-Up', te: 'నవజాత శిశువుల ఆరోగ్య తనిఖీ' },
+          { en: 'Neonatal Counselling', te: 'నవజాత శిశువుల కౌన్సెలింగ్' },
+          { en: 'Neonatal Illness & Sick New Born Care', te: 'అనారోగ్య నవజాత శిశువుల ప్రత్యేక చికిత్స' },
+          { en: 'New Born Mother Counseling', te: 'బాలింత తల్లుల సంరక్షణ కౌన్సెలింగ్' },
+          { en: 'Neuro-development of Premature Babies', te: 'నెలలు నిండని శిశువుల నాడీ అభివృద్ధి పర్యవేక్షణ' },
+          { en: 'Growth Monitoring', te: 'పిల్లల ఎదుగుదల పర్యవేక్షణ' },
+          { en: 'Growth Assessment', te: 'పిల్లల పెరుగుదల అంచనా' },
+          { en: 'Vaccination', te: 'టీకాలు (Vaccination)' },
+          { en: 'Pediatric & Adolescent Vaccination', te: 'పిల్లలు & కౌమారదశ టీకాలు' },
+          { en: 'Infant & Child Nutrition', te: 'శిశు & చిన్నపిల్లల పోషకాహారం' },
+          { en: 'Baby Nutrition', te: 'బేబీ న్యూట్రిషన్' },
+          { en: 'Nutrition Counselling', te: 'పోషకాహార కౌన్సెలింగ్' },
+          { en: 'Diet Counselling For Children', te: 'పిల్లల ఆహార నియమాల కౌన్సెలింగ్' },
+          { en: 'Lactation Counselling', te: 'తల్లిపాల పెంపకం కౌన్సెలింగ్' },
+          { en: 'Child Counselling', te: 'పిల్లల మానసిక కౌన్సెలింగ్' },
+          { en: 'Behavioral Counselling', te: 'ప్రవర్తనా కౌన్సెలింగ్' },
+          { en: 'Habit Correction', te: 'అలవాట్ల దిద్దుబాటు' },
+          { en: 'Child Adolescent', te: 'కౌమారదశ ఆరోగ్య సంరక్షణ' },
+          { en: 'Children Eyecare', te: 'పిల్లల కంటి సంరక్షణ' },
+          { en: 'De-Worming', te: 'నులిపురుగుల నివారణ (De-Worming)' },
+          { en: 'Delayed speech and language development', te: 'మాటలు & భాష ఆలస్యంగా రావడానికి చికిత్స' },
+          { en: 'Viral Fever (Treatment)', te: 'వైరల్ జ్వరం చికిత్స' },
+          { en: 'Pediatric Wound Dressing', te: 'పిల్లల గాయాలకు డ్రెస్సింగ్' },
+          { en: 'Pediatric Wound Debridement', te: 'పిల్లల గాయాల శుభ్రపరిచే చికిత్స' },
+          { en: 'Routine Health Checkup', te: 'సాధారణ ఆరోగ్య పరీక్ష' },
+          { en: 'Preventive Health Check', te: 'ముందస్తు ఆరోగ్య తనిఖీ' }
         ]
       },
       {
         id: 'ent-hearing',
-        title_en: 'ENT, Hearing & Endoscopy',
-        title_te: 'ENT (చెవి, ముక్కు, గొంతు), వినికిడి & ఎండోస్కోపీ',
+        title_en: 'ENT, Endoscopy & Hearing Care',
+        title_te: 'ENT (చెవి, ముక్కు, గొంతు), ఎండోస్కోపీ & వినికిడి సేవలు',
         items: [
-          'Ent Checkup (General)',
-          'Ent Examination',
-          'Ear Cleaning',
-          'Ear Piercing',
-          'Ear Microscopy',
-          'ENT Endoscopy',
-          'Video Endoscopy',
-          'Ear Endoscopy',
-          'Digital Hearing Aid Trail & Fitting',
-          'Provides Hearing Aid',
-          'Hearing Aid Counselling',
-          'Hearing Aid Fitting Service',
-          'Pediatric Otolaryngology (Surgery)',
-          'Tongue Tie Release'
+          { en: 'Ent Checkup (General)', te: 'సాధారణ ENT తనిఖీ' },
+          { en: 'Ent Examination', te: 'ENT వైద్య పరీక్ష' },
+          { en: 'Ear Cleaning', te: 'చెవి శుభ్రపరచడం (Ear Cleaning)' },
+          { en: 'Ear Piercing', te: 'చెవులు కుట్టడం (Ear Piercing)' },
+          { en: 'Ear Microscopy', te: 'ఇయర్ మైక్రోస్కోపీ' },
+          { en: 'ENT Endoscopy', te: 'ENT ఎండోస్కోపీ' },
+          { en: 'Video Endoscopy', te: 'వీడియో ఎండోస్కోపీ' },
+          { en: 'Ear Endoscopy', te: 'ఇయర్ ఎండోస్కోపీ' },
+          { en: 'Digital Hearing Aid Trail & Fitting', te: 'డిజిటల్ హియరింగ్ ఎయిడ్ ట్రయల్ & ఫిట్టింగ్' },
+          { en: 'Provides Hearing Aid', te: 'వినికిడి యంత్రాల (Hearing Aid) సరఫరా' },
+          { en: 'Hearing Aid Counselling', te: 'హియరింగ్ ఎయిడ్ కౌన్సెలింగ్' },
+          { en: 'Hearing Aid Fitting Service', te: 'హియరింగ్ ఎయిడ్ అమరిక సేవ' },
+          { en: 'Pediatric Otolaryngology (Surgery)', te: 'పిల్లల ENT శస్త్రచికిత్స' },
+          { en: 'Tongue Tie Release', te: 'టంగ్-టై రిలీజ్ చికిత్స' },
+          { en: 'Adeno Tonsillectomy', te: 'అడినో టాన్సిలెక్టమీ శస్త్రచికిత్స' },
+          { en: 'Earlobe Repair', te: 'చెవి తమ్మె మరమ్మతు (Earlobe Repair)' }
         ]
       },
       {
         id: 'surgeries-procedures',
-        title_en: 'Surgeries & Procedures',
-        title_te: 'శస్త్రచికిత్సలు & ప్రత్యేక ప్రక్రియలు',
+        title_en: 'Surgeries & Clinical Procedures',
+        title_te: 'శస్త్రచికిత్సలు & క్లినికల్ ప్రక్రియలు',
         items: [
-          'Pediatric Surgical Consultation',
-          'Adeno Tonsillectomy',
-          'Epidural Test Dose',
-          'Blood Transfusion',
-          'Biopsy',
-          'Foreign Body Removal',
-          'Tubectomy',
-          'Endoscopy',
-          'Small Surgical Procedures',
-          'Castration',
-          'Earlobe Repair',
-          'Preoperative Care',
-          'Post Operative Care',
-          'Bandaging'
+          { en: 'Pediatric Surgical Consultation', te: 'పిల్లల శస్త్రచికిత్స సంప్రదింపు' },
+          { en: 'Epidural Test Dose', te: 'ఎపిడ్యూరల్ టెస్ట్ డోస్' },
+          { en: 'Blood Transfusion', te: 'రక్త మార్పిడి (Blood Transfusion)' },
+          { en: 'Biopsy', te: 'బయాప్సీ పరీక్ష (Biopsy)' },
+          { en: 'Foreign Body Removal', te: 'చెవి/ముక్కు/గొంతులో ఇరుక్కున్న వస్తువుల తొలగింపు' },
+          { en: 'Tubectomy', te: 'ట్యూబెక్టమీ శస్త్రచికిత్స' },
+          { en: 'Endoscopy', te: 'ఎండోస్కోపీ' },
+          { en: 'Small Surgical Procedures', te: 'చిన్న శస్త్రచికిత్స ప్రక్రియలు' },
+          { en: 'Castration', te: 'కాస్ట్రేషన్ శస్త్రచికిత్స' },
+          { en: 'Preoperative Care', te: 'శస్త్రచికిత్సకు ముందు సంరక్షణ' },
+          { en: 'Post Operative Care', te: 'శస్త్రచికిత్స అనంతర సంరక్షణ' },
+          { en: 'Bandaging', te: 'బ్యాండేజింగ్ & గాయాల సంరక్షణ' },
+          { en: 'Pediatric Wound Dressing', te: 'పిల్లల గాయాల డ్రెస్సింగ్' },
+          { en: 'Pediatric Wound Debridement', te: 'గాయాల శుభ్రపరిచే ప్రక్రియ' }
         ]
       },
       {
         id: 'emergency-diagnostics',
-        title_en: 'Emergency, Diagnostics & General Care',
-        title_te: 'అత్యవసర సేవలు, పరీక్షలు & జనరల్ కేర్',
+        title_en: 'Emergency, Diagnostics & Treatments',
+        title_te: 'అత్యవసర సేవలు, పరీక్షలు & చికిత్సలు',
         items: [
-          'Open 24x7',
-          'Emergency Service',
-          '24 Hours Emergency Service',
-          '24 Hours Centralised Oxygen',
-          '24 Hours In-House Consultants',
-          '24 Hours Sample Collection',
-          'Blood Sample Collection',
-          'Diagnostic Services',
-          'Blood Pressure Check-Up',
-          'Thyroid Care',
-          'General Check up',
-          'Nursing Care',
-          'Prescription And Medication'
+          { en: 'Open 24x7', te: '24x7 ఆసుపత్రి సేవలు' },
+          { en: 'Emergency Service', te: 'అత్యవసర వైద్య సేవ' },
+          { en: '24 Hours Emergency Service', te: '24 గంటల అత్యవసర సేవలు' },
+          { en: '24 Hours Centralised Oxygen', te: '24 గంటల సెంట్రలైజ్డ్ ఆక్సిజన్ సదుపాయం' },
+          { en: '24 Hours In-House Consultants', te: '24 గంటలు అందుబాటులో ఉండే వైద్య నిపుణులు' },
+          { en: '24 Hours Sample Collection', te: '24 గంటల రక్త/ల్యాబ్ శాంపిల్ సేకరణ' },
+          { en: 'Blood Sample Collection', te: 'రక్త నమూనా సేకరణ' },
+          { en: 'Diagnostic Services', te: 'రోగ నిర్ధారణ (Diagnostic) సేవలు' },
+          { en: 'Blood Pressure Check-Up', te: 'రక్తపోటు (BP) తనిఖీ' },
+          { en: 'Thyroid Care', te: 'థైరాయిడ్ చికిత్స & సంరక్షణ' },
+          { en: 'General Check up & Prescription And Medication', te: 'సాధారణ వైద్య పరీక్ష, నర్సింగ్ కేర్ & మందులు' }
         ]
       },
       {
         id: 'hospital-facilities',
-        title_en: 'Hospital Facilities',
-        title_te: 'ఆసుపత్రి సదుపాయాలు',
+        title_en: 'Hospital Facilities & Accessibility',
+        title_te: 'ఆసుపత్రి సదుపాయాలు & అందుబాటు',
         items: [
-          'Common Bathroom',
-          'Wheel Chair Accessible In Car Parking',
-          'Wheel Chair Accessible Entrance And Exit',
-          'Parking Available'
+          { en: 'Common Bathroom', te: 'సాధారణ బాత్రూమ్ సదుపాయం (Common Bathroom)' },
+          { en: 'Wheel Chair Accessible In Car Parking', te: 'కార్ పార్కింగ్‌లో వీల్‌చైర్ సదుపాయం' },
+          { en: 'Wheel Chair Accessible Entrance And Exit', te: 'వీల్‌చైర్ అందుబాటులో ఉన్న ప్రవేశ & నిష్క్రమణ మార్గాలు' },
+          { en: 'Parking Available', te: 'వాహనాల పార్కింగ్ సదుపాయం అందుబాటులో ఉంది' }
         ]
       }
     ];
@@ -1256,12 +1289,15 @@
             ${isOpen ? `
               <div class="px-4 sm:px-6 pb-5 pt-2 border-t border-purple-100 bg-white">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2">
-                  ${cat.items.map(serviceName => `
-                    <div class="flex items-center gap-2.5 p-3 rounded-xl bg-brand-lightest border border-purple-100">
-                      <span class="w-2 h-2 rounded-full bg-brand-accent shrink-0"></span>
-                      <span class="text-xs sm:text-sm font-bold text-brand-deepest leading-snug">${serviceName}</span>
-                    </div>
-                  `).join('')}
+                  ${cat.items.map(serviceObj => {
+                    const label = currentLang === 'en' ? serviceObj.en : serviceObj.te;
+                    return `
+                      <div class="flex items-center gap-2.5 p-3 rounded-xl bg-brand-lightest border border-purple-100">
+                        <span class="w-2 h-2 rounded-full bg-brand-accent shrink-0"></span>
+                        <span class="text-xs sm:text-sm font-bold text-brand-deepest leading-snug">${label}</span>
+                      </div>
+                    `;
+                  }).join('')}
                 </div>
               </div>
             ` : ''}
@@ -1271,31 +1307,134 @@
     }
 
     // =========================================================================
-    // 6. "OUR VEDIO" SLIDESHOW (All 8 Videos, Vedio 5 as .webm, Fitted Without Black Bars)
+    // 8. GENERAL FAQS (BILINGUAL ENGLISH & TELUGU WITH + / - ACCORDION)
     // =========================================================================
-    const hospitalVideos = [
-      { file: 'Vedio 1.mp4', type: 'video/mp4', label: 'Vedio 1.mp4' },
-      { file: 'Vedio 2.mp4', type: 'video/mp4', label: 'Vedio 2.mp4' },
-      { file: 'Vedio 3.mp4', type: 'video/mp4', label: 'Vedio 3.mp4' },
-      { file: 'Vedio 4.mp4', type: 'video/mp4', label: 'Vedio 4.mp4' },
-      { file: 'Vedio 5.webm', type: 'video/webm', label: 'Vedio 5.webm' },
-      { file: 'Vedio 6.mp4', type: 'video/mp4', label: 'Vedio 6.mp4' },
-      { file: 'Vedio 7.mp4', type: 'video/mp4', label: 'Vedio 7.mp4' },
-      { file: 'Vedio 8.mp4', type: 'video/mp4', label: 'Vedio 8.mp4' }
+    const faqsData = [
+      {
+        q_en: 'What are the OP consultation timings and is emergency care available 24/7?',
+        a_en: 'Regular OP consultations are available Monday to Saturday from 9:00 AM to 2:00 PM and 6:00 PM to 8:00 PM, and on Sundays from 11:00 AM to 1:00 PM. Our Pediatric & Neonatal Intensive Care (NICU), Oxygen, Sample Collection, and Emergency Services operate 24x7.',
+        q_te: 'OP సంప్రదింపు సమయాలు ఏమిటి? అత్యవసర సేవలు 24/7 అందుబాటులో ఉంటాయా?',
+        a_te: 'సోమవారం నుండి శనివారం వరకు ఉదయం 9:00 – మధ్యాహ్నం 2:00 & సాయంత్రం 6:00 – రాత్రి 8:00 వరకు, మరియు ఆదివారం ఉదయం 11:00 – మధ్యాహ్నం 1:00 వరకు OP సేవలు ఉంటాయి. NICU, ఆక్సిజన్, శాంపిల్ కలెక్షన్ మరియు అత్యవసర సేవలు 24x7 అందుబాటులో ఉంటాయి.'
+      },
+      {
+        q_en: 'How can I book an appointment with Dr. R.D.M. Sneha Reddy or Dr. M. Madhu Chaitanya?',
+        a_en: 'You can book an appointment instantly by calling or messaging us on WhatsApp at +91 7013037907, or by visiting the hospital reception at Ramarao Peta, Tadepalligudem.',
+        q_te: 'డాక్టర్ R.D.M. స్నేహ రెడ్డి గారు లేదా డాక్టర్ M. మధు చైతన్య గారి అపాయింట్‌మెంట్ ఎలా బుక్ చేసుకోవాలి?',
+        a_te: 'మీరు +91 7013037907 నంబర్‌కు కాల్ చేయడం ద్వారా లేదా వాట్సాప్ మెసేజ్ పంపడం ద్వారా సులభంగా అపాయింట్‌మెంట్ బుక్ చేసుకోవచ్చు.'
+      },
+      {
+        q_en: 'Are childhood and adolescent vaccinations available regularly?',
+        a_en: 'Yes. We provide complete newborn, infant, childhood, and adolescent vaccination schedules along with growth monitoring, nutrition counselling, and routine health checkups.',
+        q_te: 'పిల్లలు మరియు కౌమారదశ టీకాలు (Vaccinations) క్రమం తప్పకుండా అందుబాటులో ఉంటాయా?',
+        a_te: 'అవును. నవజాత శిశువులు, చిన్నపిల్లలు మరియు కౌమారదశ పిల్లలకు అవసరమైన అన్ని టీకాలు, ఎదుగుదల పర్యవేక్షణ మరియు పోషకాహార కౌన్సెలింగ్ సేవలు అందుబాటులో ఉన్నాయి.'
+      },
+      {
+        q_en: 'What ENT, endoscopy, and hearing aid services are offered?',
+        a_en: 'Dr. M. Madhu Chaitanya provides comprehensive pediatric and adult ENT consultations, ear microscopy, ENT/ear/video endoscopy, adeno-tonsillectomy, tongue-tie release, foreign body removal, and digital hearing aid trial, counselling, and fitting.',
+        q_te: 'ENT, ఎండోస్కోపీ మరియు హియరింగ్ ఎయిడ్ సేవలు ఏవి అందుబాటులో ఉన్నాయి?',
+        a_te: 'డాక్టర్ M. మధు చైతన్య గారి ఆధ్వర్యంలో పిల్లలు మరియు పెద్దల ENT పరీక్షలు, ఇయర్ మైక్రోస్కోపీ, వీడియో/ఇయర్ ఎండోస్కోపీ, అడినో-టాన్సిలెక్టమీ, టంగ్-టై రిలీజ్ మరియు డిజిటల్ హియరింగ్ ఎయిడ్ ఫిట్టింగ్ సేవలు అందించబడతాయి.'
+      },
+      {
+        q_en: 'Do you provide 24/7 NICU care for premature and sick newborns?',
+        a_en: 'Yes. Led by Dr. R.D.M. Sneha Reddy (MD Pediatrics, Fellow in Neonatology), our hospital offers 24/7 Neonatal Intensive Care (NICU), neonatal jaundice phototherapy/treatment, newborn mother counselling, and neuro-developmental follow-up for premature babies.',
+        q_te: 'నెలలు నిండని మరియు అనారోగ్య నవజాత శిశువులకు 24/7 NICU చికిత్స అందుబాటులో ఉందా?',
+        a_te: 'అవును. డాక్టర్ R.D.M. స్నేహ రెడ్డి గారి పర్యవేక్షణలో 24/7 NICU సేవలు, నవజాత శిశువుల కామెర్ల చికిత్స మరియు నెలలు నిండని శిశువుల ప్రత్యేక సంరక్షణ అందుబాటులో ఉన్నాయి.'
+      },
+      {
+        q_en: 'How does OP registration and inpatient care work at the hospital?',
+        a_en: 'Outpatient (O.P.) files and diagnostic sample collections are handled smoothly at our reception desk with 24-hour laboratory sample collection, centralised oxygen, and 19 inpatient hospital beds.',
+        q_te: 'ఆసుపత్రిలో OP రిజిస్ట్రేషన్ మరియు ఇన్‌పేషెంట్ సదుపాయాలు ఎలా ఉంటాయి?',
+        a_te: 'మా రిసెప్షన్ వద్ద త్వరితగతిన O.P. ఫైల్ నమోదు, 24 గంటల ల్యాబ్ శాంపిల్ సేకరణ, సెంట్రలైజ్డ్ ఆక్సిజన్ మరియు 19 ఆసుపత్రి పడకల సదుపాయం అందుబాటులో ఉన్నాయి.'
+      },
+      {
+        q_en: 'Is the hospital wheelchair accessible with parking facilities?',
+        a_en: 'Yes. NEOKIDZ HOSPITAL has dedicated parking, wheelchair-accessible car parking, wheelchair-accessible entrance and exit, an in-house pharmacy, and common restrooms.',
+        q_te: 'ఆసుపత్రిలో వీల్‌చైర్ సదుపాయం మరియు పార్కింగ్ ఉన్నాయా?',
+        a_te: 'అవును. వాహనాల పార్కింగ్, వీల్‌చైర్ యాక్సెసిబుల్ పార్కింగ్, ప్రవేశ & నిష్క్రమణ మార్గాలు, ఇన్-హౌస్ ఫార్మసీ మరియు కామన్ బాత్రూమ్ సదుపాయాలు అందుబాటులో ఉన్నాయి.'
+      }
     ];
 
-    let currentVideoIdx = 0;
+    const expandedFaqs = new Set([0]); // First FAQ expanded by default
 
-    function fitVideoToIntrinsicSize() {
-      const videoEl = document.getElementById('main-video-player');
-      const wrapperEl = document.getElementById('video-stage-wrapper');
-      if (!videoEl || !wrapperEl) return;
+    function toggleFaqItem(idx) {
+      if (expandedFaqs.has(idx)) {
+        expandedFaqs.delete(idx);
+      } else {
+        expandedFaqs.add(idx);
+      }
+      renderFaqs();
+    }
 
-      videoEl.style.width = 'auto';
-      videoEl.style.maxWidth = '100%';
-      videoEl.style.height = 'auto';
-      videoEl.style.maxHeight = '75vh';
-      wrapperEl.style.width = 'fit-content';
+    function renderFaqs() {
+      const list = document.getElementById('faq-list');
+      if (!list) return;
+
+      list.innerHTML = faqsData.map((item, idx) => {
+        const isOpen = expandedFaqs.has(idx);
+        const questionText = currentLang === 'en' ? item.q_en : item.q_te;
+        const answerText = currentLang === 'en' ? item.a_en : item.a_te;
+
+        return `
+          <div class="bg-white rounded-2xl border ${isOpen ? 'border-brand-primary shadow-md' : 'border-purple-100 shadow-sm'} overflow-hidden transition">
+            <button
+              type="button"
+              onclick="toggleFaqItem(${idx})"
+              aria-expanded="${isOpen}"
+              class="w-full p-4 sm:p-5 flex items-center justify-between gap-4 text-left font-bold text-brand-deepest text-sm sm:text-base hover:bg-brand-lightest transition"
+            >
+              <span>${questionText}</span>
+              <span
+                aria-hidden="true"
+                class="w-7 h-7 rounded-full ${isOpen ? 'bg-brand-dark text-white' : 'bg-brand-light text-brand-primary'} font-extrabold flex items-center justify-center shrink-0 transition"
+              >
+                ${isOpen ? '−' : '+'}
+              </span>
+            </button>
+            ${isOpen ? `
+              <div class="px-4 sm:px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-purple-50 pt-3">
+                ${answerText}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION ON WINDOW LOAD (ISOLATED TRY/CATCH PER SECTION)
+    // =========================================================================
+    function initPage() {
+      try {
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (e) { console.error('Year init error:', e); }
+
+      try {
+        updateLiveClinicStatus();
+        setInterval(updateLiveClinicStatus, 60000);
+      } catch (e) { console.error('Clinic status init error:', e); }
+
+      try {
+        renderHeroSlide(0);
+        resetHeroAutoTimer();
+      } catch (e) { console.error('Hero slideshow init error:', e); }
+
+      try {
+        renderServicesAccordion();
+      } catch (e) { console.error('Services accordion init error:', e); }
+
+      try {
+        renderVideoSlide(0);
+      } catch (e) { console.error('Video slideshow init error:', e); }
+
+      try {
+        renderGalleryFilters();
+        renderGallery();
+      } catch (e) { console.error('Photo gallery init error:', e); }
+
+      try {
+        renderFaqs();
+      } catch (e) { console.error('FAQs init error:', e); }
     }
 
     function renderVideoSlide(index) {
