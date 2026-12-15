@@ -121,23 +121,6 @@
 
       <!-- Top-Right Language Switcher & Mobile Menu Button -->
       <div class="flex items-center gap-2 shrink-0">
-        <div role="group" aria-label="Language Switcher" class="inline-flex items-center bg-brand-light p-1 rounded-xl border border-purple-200 shadow-inner">
-          <button
-            id="btn-en"
-            onclick="setLanguage('en')"
-            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-brand-dark text-white shadow-sm"
-          >
-            English
-          </button>
-          <button
-            id="btn-te"
-            onclick="setLanguage('te')"
-            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-brand-dark hover:bg-purple-200/70"
-          >
-            తెలుగు
-          </button>
-        </div>
-
         <button
           id="mobile-menu-btn"
           onclick="toggleMobileMenu()"
@@ -231,10 +214,10 @@
             <div class="relative rounded-2xl overflow-hidden bg-brand-deepest aspect-[4/3]">
               <img
                 id="hero-slide-img"
-                src="Hospital%20Building.png"
-                alt="NEOKIDZ HOSPITAL Facility"
-                onerror="handleImageFallback(this, 'Hospital Building')"
-                class="w-full h-full object-cover transition-opacity duration-500"
+                src="DR.%20Sneha%20Reddy.png"
+                alt="DR. R.D.M. Sneha Reddy"
+                onerror="handleImageFallback(this, 'DR. R.D.M. Sneha Reddy')"
+                class="w-full h-full object-cover object-top transition-opacity duration-500"
               />
 
               <!-- Watermark Overlay on Every Slide -->
@@ -251,8 +234,11 @@
               </div>
 
               <!-- Slide Caption Pill Top-Left -->
-              <div class="absolute top-3 left-3 bg-brand-deepest/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full border border-purple-300/30">
-                <span id="hero-slide-caption">Hospital Building</span>
+              <div class="absolute top-3 left-3 right-12 pointer-events-none">
+                <div class="inline-block bg-brand-deepest/85 backdrop-blur-sm text-white px-3 py-1.5 rounded-2xl border border-purple-300/30 shadow">
+                  <div id="hero-slide-caption" class="text-xs sm:text-sm font-bold leading-tight">DR. R.D.M. Sneha Reddy</div>
+                  <div id="hero-slide-subtitle" class="text-[10px] sm:text-[11px] text-purple-200 font-medium mt-0.5">MD Pediatrics, Fellow in Neonatology • 10+ Years Experience</div>
+                </div>
               </div>
 
               <!-- Prev / Next Controls -->
@@ -274,8 +260,8 @@
 
             <!-- Slide Counter & Dots -->
             <div class="flex items-center justify-between px-2 pt-2.5 text-xs text-purple-100">
-              <span id="hero-slide-counter" class="font-semibold">1 / 15</span>
-              <div id="hero-slide-dots" class="flex items-center gap-1 flex-wrap justify-end"></div>
+              <span id="hero-slide-counter" class="font-semibold">1 / 4</span>
+              <div id="hero-slide-dots" class="flex items-center gap-1.5 flex-wrap justify-end"></div>
             </div>
           </div>
         </div>
@@ -408,7 +394,7 @@
 
   <!-- Comprehensive Services, Treatments, Surgery & Facilities Section -->
   <section id="services" class="bg-white border-y border-purple-100 py-12 sm:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-3xl mx-auto mb-8">
         <span class="inline-block px-3.5 py-1 rounded-full bg-brand-light text-brand-primary text-xs font-bold uppercase tracking-wider" data-i18n="servicesBadge">
           Complete Clinical Directory
@@ -416,43 +402,19 @@
         <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-deepest mt-2" data-i18n="servicesTitle">
           Services, Treatments, Surgeries & Facilities
         </h2>
-        <p class="text-slate-600 text-sm sm:text-base mt-2" data-i18n="servicesSubtitle">
-          Explore all 70+ specialized pediatric, neonatal, ENT, diagnostic, surgical, and inpatient facilities available at NEOKIDZ HOSPITAL.
+        <p class="text-slate-600 text-sm sm:text-base mt-2" data-i18n="servicesAccordionHint">
+          Click "+" on any category below to view our specialized pediatric, neonatal, ENT, surgical, diagnostic, and hospital facilities.
         </p>
       </div>
 
-      <!-- Search & Category Filter Controls -->
-      <div class="bg-brand-lightest p-4 sm:p-5 rounded-3xl border border-purple-100 mb-6 space-y-4">
-        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-          <div class="relative flex-1">
-            <input
-              id="service-search"
-              type="text"
-              oninput="renderServices()"
-              placeholder="Search services (e.g., NICU, Vaccination, ENT, Endoscopy, Hearing Aid, Jaundice...)"
-              class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary"
-            />
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
-          </div>
-          <div class="text-xs sm:text-sm font-bold text-brand-dark bg-brand-light px-4 py-3 rounded-2xl text-center">
-            <span id="service-count">76</span> <span data-i18n="itemsListed">Services & Facilities Listed</span>
-          </div>
-        </div>
-
-        <!-- Category Tabs -->
-        <div id="service-tabs" class="flex items-center gap-2 overflow-x-auto pb-1">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-
-      <!-- Services Grid -->
-      <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <!-- Collapsible Accordion Categories (+ to expand, - to close; all closed by default) -->
+      <div id="services-accordion" class="space-y-3">
         <!-- Populated dynamically -->
       </div>
     </div>
   </section>
 
-  <!-- "Our vedio" Section (Exact heading requested + 8 Video Slideshow) -->
+  <!-- "Our vedio" Section (Exact heading requested + 8 Video Slideshow Fitted Without Black Bars) -->
   <section id="videos" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
@@ -477,41 +439,41 @@
       </a>
     </div>
 
-    <!-- Video Slideshow Player Container -->
+    <!-- Video Slideshow Player Container (Snug Fit to Intrinsic Video Aspect Ratio — No Black Sidebars) -->
     <div class="bg-brand-deepest rounded-3xl p-4 sm:p-6 shadow-2xl border border-purple-900 text-white">
-      <div class="relative max-w-4xl mx-auto">
-        <!-- Active Video Stage -->
-        <div class="relative rounded-2xl overflow-hidden bg-black aspect-video border border-purple-700/60 shadow-inner">
+      <div class="flex flex-col items-center">
+        <!-- Snug Video Stage Fitted to Video Dimensions -->
+        <div id="video-stage-wrapper" class="relative inline-flex items-center justify-center w-fit max-w-full mx-auto rounded-2xl overflow-hidden border border-purple-500/40 shadow-xl bg-brand-dark/40">
           <video
             id="main-video-player"
             controls
             playsinline
             preload="metadata"
-            class="w-full h-full object-contain bg-black"
+            style="width: auto; max-width: 100%; height: auto; max-height: 75vh; display: block;"
           >
             <source id="main-video-source" src="Vedio%201.mp4" type="video/mp4" />
             Your browser does not support HTML5 video playback.
           </video>
 
-          <!-- Top-Left Video Badge -->
-          <div class="absolute top-3 left-3 pointer-events-none bg-brand-deepest/85 backdrop-blur-sm border border-purple-400/30 px-3 py-1 rounded-full text-xs font-bold text-purple-100">
+          <!-- Top-Left Video Badge Over Video Frame -->
+          <div class="absolute top-2.5 left-2.5 pointer-events-none bg-brand-deepest/85 backdrop-blur-sm border border-purple-400/30 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold text-purple-100 shadow">
             <span id="video-slide-label">Vedio 1.mp4</span>
           </div>
 
-          <!-- Top-Right Watermark -->
-          <div class="watermark-pill absolute top-3 right-3 pointer-events-none px-2.5 py-1 rounded-xl hidden sm:flex items-center gap-1.5">
+          <!-- Top-Right Watermark Over Video Frame -->
+          <div class="watermark-pill absolute top-2.5 right-2.5 pointer-events-none px-2 py-1 rounded-xl flex items-center gap-1.5 shadow">
             <img
               src="Neokidz%20hospital%20logo.jpg"
               alt="Neokidz Logo"
               onerror="this.onerror=null;this.src='https://placehold.co/32x32/5B21B6/FFFFFF?text=NK';"
-              class="w-5 h-5 rounded object-cover"
+              class="w-4 h-4 sm:w-5 sm:h-5 rounded object-cover"
             />
-            <span class="text-[11px] font-bold text-white">NEOKIDZ HOSPITAL</span>
+            <span class="text-[10px] sm:text-[11px] font-bold text-white">NEOKIDZ HOSPITAL</span>
           </div>
         </div>
 
         <!-- Video Navigation Bar -->
-        <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="mt-5 w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <div class="flex items-center gap-3">
             <button
               onclick="changeVideoSlide(-1)"
@@ -797,6 +759,29 @@
     </a>
   </div>
 
+  <!-- Floating English / Telugu Language Switcher (Always Accessible Across Scroll) -->
+  <div
+    id="floating-lang-switcher"
+    role="group"
+    aria-label="Floating Language Switcher"
+    class="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-[9999] inline-flex items-center bg-white/95 backdrop-blur-md p-1.5 rounded-full border-2 border-brand-primary shadow-2xl transition-transform hover:scale-105"
+  >
+    <button
+      id="btn-en"
+      onclick="setLanguage('en')"
+      class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition bg-brand-dark text-white shadow-sm"
+    >
+      English
+    </button>
+    <button
+      id="btn-te"
+      onclick="setLanguage('te')"
+      class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition text-brand-dark hover:bg-brand-light"
+    >
+      తెలుగు
+    </button>
+  </div>
+
   <!-- Full-Screen Lightbox Modal for Photo Gallery -->
   <div
     id="lightbox-modal"
@@ -898,8 +883,7 @@
         bookConsult: "Book Consultation",
         servicesBadge: "Complete Clinical Directory",
         servicesTitle: "Services, Treatments, Surgeries & Facilities",
-        servicesSubtitle: "Explore all specialized pediatric, neonatal, ENT, diagnostic, surgical, and inpatient facilities available at NEOKIDZ HOSPITAL.",
-        itemsListed: "Services & Facilities Listed",
+        servicesAccordionHint: "Click \"+\" on any category below to view our specialized pediatric, neonatal, ENT, surgical, diagnostic, and hospital facilities.",
         videoBadge: "Hospital & Care Showcase",
         ourVideoHeading: "Our vedio",
         ourVideoSub: "Watch walkthroughs, patient care highlights, and awareness clips from NEOKIDZ HOSPITAL.",
@@ -960,8 +944,7 @@
         bookConsult: "అపాయింట్‌మెంట్ బుక్ చేయండి",
         servicesBadge: "పూర్తి వైద్య సేవల జాబితా",
         servicesTitle: "సేవలు, చికిత్సలు, శస్త్రచికిత్సలు & సదుపాయాలు",
-        servicesSubtitle: "నియోకిడ్జ్ ఆసుపత్రిలో అందుబాటులో ఉన్న చిన్నపిల్లల, NICU, ENT, డయాగ్నస్టిక్స్ మరియు ఆసుపత్రి సదుపాయాల పూర్తి వివరాలు.",
-        itemsListed: "సేవలు & సదుపాయాలు",
+        servicesAccordionHint: "క్రింది విభాగాలలో '+' పై క్లిక్ చేసి మా ప్రత్యేక వైద్య సేవలు మరియు ఆసుపత్రి సదుపాయాలను చూడండి.",
         videoBadge: "ఆసుపత్రి వీడియోలు",
         ourVideoHeading: "మా వీడియోలు (Our vedio)",
         ourVideoSub: "నియోకిడ్జ్ ఆసుపత్రి సదుపాయాలు, చికిత్సలు మరియు ఆరోగ్య అవగాహన వీడియోలను వీక్షించండి.",
@@ -995,11 +978,11 @@
       const btnTe = document.getElementById('btn-te');
 
       if (lang === 'en') {
-        btnEn.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-brand-dark text-white shadow-sm';
-        btnTe.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-brand-dark hover:bg-purple-200/70';
+        btnEn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition bg-brand-dark text-white shadow-sm';
+        btnTe.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition text-brand-dark hover:bg-brand-light';
       } else {
-        btnTe.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-brand-dark text-white shadow-sm';
-        btnEn.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-brand-dark hover:bg-purple-200/70';
+        btnTe.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition bg-brand-dark text-white shadow-sm';
+        btnEn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition text-brand-dark hover:bg-brand-light';
       }
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1009,16 +992,10 @@
         }
       });
 
-      const searchInput = document.getElementById('service-search');
-      if (searchInput) {
-        searchInput.placeholder = lang === 'en'
-          ? 'Search services (e.g., NICU, Vaccination, ENT, Endoscopy, Hearing Aid, Jaundice...)'
-          : 'సేవలను వెతకండి (ఉదా: NICU, టీకాలు, ENT, ఎండోస్కోపీ, హియరింగ్ ఎయిడ్...)';
-      }
-
-      renderServiceTabs();
-      renderServices();
+      renderHeroSlide(currentHeroSlide);
+      renderServicesAccordion();
       renderGalleryFilters();
+      renderGallery();
       renderFaqs();
       updateLiveClinicStatus();
     }
@@ -1029,60 +1006,41 @@
     }
 
     // =========================================================================
-    // 3. LIVE CLINIC OP STATUS BADGE (IST Timezone Check)
-    // =========================================================================
-    function updateLiveClinicStatus() {
-      const badge = document.getElementById('live-status-badge');
-      if (!badge) return;
-
-      const now = new Date();
-      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-      const ist = new Date(utc + 3600000 * 5.5);
-      const day = ist.getDay(); // 0 = Sun, 1..6 = Mon..Sat
-      const mins = ist.getHours() * 60 + ist.getMinutes();
-
-      let isOpOpen = false;
-      if (day === 0) {
-        // Sunday: 11:00 AM (660) to 1:00 PM (780)
-        isOpOpen = mins >= 660 && mins < 780;
-      } else {
-        // Mon-Sat: 9:00 AM (540) to 2:00 PM (840) OR 6:00 PM (1080) to 8:00 PM (1200)
-        isOpOpen = (mins >= 540 && mins < 840) || (mins >= 1080 && mins < 1200);
-      }
-
-      if (isOpOpen) {
-        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/25 border border-emerald-300/50 text-emerald-200 text-xs font-bold';
-        badge.textContent = currentLang === 'en'
-          ? '● OP Open Now • 24x7 Emergency Active'
-          : '● ప్రస్తుతం OP తెరిచి ఉంది • 24x7 ఎమర్జెన్సీ';
-      } else {
-        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/25 border border-amber-300/50 text-amber-200 text-xs font-bold';
-        badge.textContent = currentLang === 'en'
-          ? '● 24x7 Emergency & NICU Open (OP Closed)'
-          : '● 24x7 ఎమర్జెన్సీ & NICU తెరిచి ఉంది';
-      }
-    }
-
-    // =========================================================================
-    // 4. WATERMARKED FACILITY SLIDESHOW (All 15 Facility & Clinical Photos)
-    //    Exact case-sensitive filenames matching GitHub root repository
+    // 4. HERO SLIDESHOW (ONLY THE 4 REQUESTED IMAGES IN EXACT ORDER)
     // =========================================================================
     const heroSlides = [
-      { file: 'Hospital Building.png', title: 'Hospital Building' },
-      { file: 'Hospital Entrance.png', title: 'Hospital Entrance' },
-      { file: 'Infant Intensive care 1.png', title: 'Infant Intensive Care (NICU)' },
-      { file: 'Advanced Operation Theater.png', title: 'Advanced Operation Theater' },
-      { file: 'Advanced Equipment.png', title: 'Advanced Equipment' },
-      { file: 'Treatment for Neonatal Jaundice.png', title: 'Treatment for Neonatal Jaundice' },
-      { file: 'Treatment with Advanced Equipment.png', title: 'Treatment with Advanced Equipment' },
-      { file: 'Baby Care.png', title: 'Baby Care' },
-      { file: 'Pharmacy.png', title: 'In-House Pharmacy' },
-      { file: 'Waiting hall 1.png', title: 'Waiting Hall 1' },
-      { file: 'Waiting Hall 2.png', title: 'Waiting Hall 2' },
-      { file: 'Waiting Hall 3.png', title: 'Waiting Hall 3' },
-      { file: 'Snap with Baby Parents 1.png', title: 'Snap with Baby & Parents 1' },
-      { file: 'Snap with Baby Parents 2.png', title: 'Snap with Baby & Parents 2' },
-      { file: 'O.P. File.png', title: 'O.P. File & Records' }
+      {
+        file: 'DR. Sneha Reddy.png',
+        title_en: 'DR. R.D.M. Sneha Reddy',
+        title_te: 'డాక్టర్ ఆర్.డి.ఎం. స్నేహ రెడ్డి',
+        sub_en: 'MD Pediatrics, Fellow in Neonatology • 10+ Years Experience',
+        sub_te: 'MD పీడియాట్రిక్స్, నియోనాటాలజీ ఫెలో • 10+ ఏళ్ల అనుభవం',
+        pos: 'object-top'
+      },
+      {
+        file: 'Dr. Madhu Chaitanya.png',
+        title_en: 'Dr. M. Madhu Chaitanya',
+        title_te: 'డాక్టర్ ఎం. మధు చైతన్య',
+        sub_en: 'MD Anaesthesia, DLO-ENT, Emergency Physician • 6–7 Years Experience',
+        sub_te: 'MD అనస్థీషియా, DLO-ENT, ఎమర్జెన్సీ ఫిజీషియన్ • 6–7 ఏళ్ల అనుభవం',
+        pos: 'object-top'
+      },
+      {
+        file: 'Hospital Building.png',
+        title_en: 'NEOKIDZ HOSPITAL Building',
+        title_te: 'నియోకిడ్జ్ హాస్పిటల్ భవనం',
+        sub_en: 'Ramarao Peta, Tadepalligudem',
+        sub_te: 'రామారావు పేట, తాడేపల్లిగూడెం',
+        pos: 'object-center'
+      },
+      {
+        file: 'Waiting hall 1.png',
+        title_en: 'Patient Waiting Hall',
+        title_te: 'పేషెంట్ వెయిటింగ్ హాల్',
+        sub_en: 'Spacious & Comfortable Family Waiting Area',
+        sub_te: 'విశాలమైన & సౌకర్యవంతమైన కుటుంబ వెయిటింగ్ హాల్',
+        pos: 'object-center'
+      }
     ];
 
     let currentHeroSlide = 0;
@@ -1093,13 +1051,20 @@
       const slide = heroSlides[currentHeroSlide];
       const img = document.getElementById('hero-slide-img');
       const caption = document.getElementById('hero-slide-caption');
+      const subtitle = document.getElementById('hero-slide-subtitle');
       const counter = document.getElementById('hero-slide-counter');
       const dotsContainer = document.getElementById('hero-slide-dots');
 
+      const displayTitle = currentLang === 'en' ? slide.title_en : slide.title_te;
+      const displaySub = currentLang === 'en' ? slide.sub_en : slide.sub_te;
+
       img.src = encodeURI(slide.file);
-      img.alt = `${slide.title} — NEOKIDZ HOSPITAL`;
-      img.onerror = function () { handleImageFallback(this, slide.title); };
-      caption.textContent = slide.title;
+      img.alt = `${displayTitle} — NEOKIDZ HOSPITAL`;
+      img.className = `w-full h-full object-cover ${slide.pos} transition-opacity duration-500`;
+      img.onerror = function () { handleImageFallback(this, slide.title_en); };
+
+      caption.textContent = displayTitle;
+      if (subtitle) subtitle.textContent = displaySub;
       counter.textContent = `${currentHeroSlide + 1} / ${heroSlides.length}`;
 
       dotsContainer.innerHTML = heroSlides.map((_, idx) => `
@@ -1129,169 +1094,184 @@
     }
 
     // =========================================================================
-    // 5. COMPLETE 76 SERVICES, TREATMENTS, SURGERY & FACILITIES DIRECTORY
+    // 5. COLLAPSIBLE ACCORDION SERVICES DIRECTORY (+ TO EXPAND, - TO CLOSE)
     // =========================================================================
-    const allServicesData = [
-      // Pediatric & Neonatal Care
-      { name: 'Pediatric Care', cat: 'Pediatric & Neonatal' },
-      { name: 'Neonatology Care', cat: 'Pediatric & Neonatal' },
-      { name: '24/7 Paediatric Critical Care Emergency Services', cat: 'Pediatric & Neonatal' },
-      { name: '24/7 Neonatal Care Services', cat: 'Pediatric & Neonatal' },
-      { name: 'Neonatal Nursing', cat: 'Pediatric & Neonatal' },
-      { name: 'Newborn Check-Up', cat: 'Pediatric & Neonatal' },
-      { name: 'Neonatal Counselling', cat: 'Pediatric & Neonatal' },
-      { name: 'Neonatal Illness & Sick New Born Care', cat: 'Pediatric & Neonatal' },
-      { name: 'New Born Mother Counseling', cat: 'Pediatric & Neonatal' },
-      { name: 'Neuro-development of Premature Babies', cat: 'Pediatric & Neonatal' },
-      { name: 'Growth Monitoring', cat: 'Pediatric & Neonatal' },
-      { name: 'Growth Assessment', cat: 'Pediatric & Neonatal' },
-      { name: 'Vaccination', cat: 'Pediatric & Neonatal' },
-      { name: 'Pediatric & Adolescent Vaccination', cat: 'Pediatric & Neonatal' },
-      { name: 'Infant & Child Nutrition', cat: 'Pediatric & Neonatal' },
-      { name: 'Baby Nutrition', cat: 'Pediatric & Neonatal' },
-      { name: 'Nutrition Counselling', cat: 'Pediatric & Neonatal' },
-      { name: 'Diet Counselling For Children', cat: 'Pediatric & Neonatal' },
-      { name: 'Lactation Counselling', cat: 'Pediatric & Neonatal' },
-      { name: 'Child Counselling', cat: 'Pediatric & Neonatal' },
-      { name: 'Behavioral Counselling', cat: 'Pediatric & Neonatal' },
-      { name: 'Habit Correction', cat: 'Pediatric & Neonatal' },
-      { name: 'Child Adolescent', cat: 'Pediatric & Neonatal' },
-      { name: 'Children Eyecare', cat: 'Pediatric & Neonatal' },
-      { name: 'De-Worming', cat: 'Pediatric & Neonatal' },
-      { name: 'Viral Fever (Treatment)', cat: 'Pediatric & Neonatal' },
-
-      // ENT, Hearing & Endoscopy
-      { name: 'Ent Checkup (General)', cat: 'ENT & Hearing' },
-      { name: 'Ent Examination', cat: 'ENT & Hearing' },
-      { name: 'Ear Cleaning', cat: 'ENT & Hearing' },
-      { name: 'Ear Piercing', cat: 'ENT & Hearing' },
-      { name: 'Ear Microscopy', cat: 'ENT & Hearing' },
-      { name: 'ENT Endoscopy', cat: 'ENT & Hearing' },
-      { name: 'Video Endoscopy', cat: 'ENT & Hearing' },
-      { name: 'Ear Endoscopy', cat: 'ENT & Hearing' },
-      { name: 'Endoscopy', cat: 'ENT & Hearing' },
-      { name: 'Digital Hearing Aid Trail & Fitting', cat: 'ENT & Hearing' },
-      { name: 'Provides Hearing Aid', cat: 'ENT & Hearing' },
-      { name: 'Hearing Aid Counselling', cat: 'ENT & Hearing' },
-      { name: 'Hearing Aid Fitting Service', cat: 'ENT & Hearing' },
-      { name: 'Delayed speech and language development', cat: 'ENT & Hearing' },
-
-      // Surgery & Procedures
-      { name: 'Pediatric Otolaryngology (Surgery)', cat: 'Surgery & Procedures' },
-      { name: 'Pediatric Surgical Consultation', cat: 'Surgery & Procedures' },
-      { name: 'Adeno Tonsillectomy', cat: 'Surgery & Procedures' },
-      { name: 'Tongue Tie Release', cat: 'Surgery & Procedures' },
-      { name: 'Earlobe Repair', cat: 'Surgery & Procedures' },
-      { name: 'Foreign Body Removal', cat: 'Surgery & Procedures' },
-      { name: 'Small Surgical Procedures', cat: 'Surgery & Procedures' },
-      { name: 'Biopsy', cat: 'Surgery & Procedures' },
-      { name: 'Tubectomy', cat: 'Surgery & Procedures' },
-      { name: 'Castration', cat: 'Surgery & Procedures' },
-      { name: 'Preoperative Care', cat: 'Surgery & Procedures' },
-      { name: 'Post Operative Care', cat: 'Surgery & Procedures' },
-      { name: 'Epidural Test Dose', cat: 'Surgery & Procedures' },
-      { name: 'Pediatric Wound Dressing', cat: 'Surgery & Procedures' },
-      { name: 'Pediatric Wound Debridement', cat: 'Surgery & Procedures' },
-      { name: 'Bandaging', cat: 'Surgery & Procedures' },
-
-      // Emergency, Diagnostics & General Care
-      { name: 'Open 24x7', cat: 'Emergency & Diagnostics' },
-      { name: 'Emergency Service', cat: 'Emergency & Diagnostics' },
-      { name: '24 Hours Emergency Service', cat: 'Emergency & Diagnostics' },
-      { name: '24 Hours Centralised Oxygen', cat: 'Emergency & Diagnostics' },
-      { name: '24 Hours In-House Consultants', cat: 'Emergency & Diagnostics' },
-      { name: '24 Hours Sample Collection', cat: 'Emergency & Diagnostics' },
-      { name: 'Blood Sample Collection', cat: 'Emergency & Diagnostics' },
-      { name: 'Diagnostic Services', cat: 'Emergency & Diagnostics' },
-      { name: 'Blood Transfusion', cat: 'Emergency & Diagnostics' },
-      { name: 'Blood Pressure Check-Up', cat: 'Emergency & Diagnostics' },
-      { name: 'Thyroid Care', cat: 'Emergency & Diagnostics' },
-      { name: 'General Check up', cat: 'Emergency & Diagnostics' },
-      { name: 'Preventive Health Check', cat: 'Emergency & Diagnostics' },
-      { name: 'Routine Health Checkup', cat: 'Emergency & Diagnostics' },
-      { name: 'Nursing Care', cat: 'Emergency & Diagnostics' },
-      { name: 'Prescription And Medication', cat: 'Emergency & Diagnostics' },
-
-      // Hospital Facilities
-      { name: 'Common Bathroom', cat: 'Facilities' },
-      { name: 'Wheel Chair Accessible In Car Parking', cat: 'Facilities' },
-      { name: 'Wheel Chair Accessible Entrance And Exit', cat: 'Facilities' },
-      { name: 'Parking Available', cat: 'Facilities' }
+    const serviceCategories = [
+      {
+        id: 'pediatric-neonatal',
+        title_en: 'Pediatric & Neonatal Care',
+        title_te: 'చిన్నపిల్లల & నవజాత శిశువుల (NICU) వైద్యం',
+        items: [
+          'Pediatric Care',
+          'Neonatology Care',
+          '24/7 Paediatric Critical Care Emergency Services',
+          '24/7 Neonatal Care Services',
+          'Neonatal Nursing',
+          'Newborn Check-Up',
+          'Neonatal Counselling',
+          'Neonatal Illness & Sick New Born Care',
+          'New Born Mother Counseling',
+          'Neuro-development of Premature Babies',
+          'Growth Monitoring',
+          'Growth Assessment',
+          'Vaccination',
+          'Pediatric & Adolescent Vaccination',
+          'Infant & Child Nutrition',
+          'Baby Nutrition',
+          'Nutrition Counselling',
+          'Diet Counselling For Children',
+          'Lactation Counselling',
+          'Child Counselling',
+          'Behavioral Counselling',
+          'Habit Correction',
+          'Child Adolescent',
+          'Children Eyecare',
+          'De-Worming',
+          'Delayed speech and language development',
+          'Viral Fever (Treatment)',
+          'Pediatric Wound Dressing',
+          'Pediatric Wound Debridement',
+          'Routine Health Checkup',
+          'Preventive Health Check'
+        ]
+      },
+      {
+        id: 'ent-hearing',
+        title_en: 'ENT, Hearing & Endoscopy',
+        title_te: 'ENT (చెవి, ముక్కు, గొంతు), వినికిడి & ఎండోస్కోపీ',
+        items: [
+          'Ent Checkup (General)',
+          'Ent Examination',
+          'Ear Cleaning',
+          'Ear Piercing',
+          'Ear Microscopy',
+          'ENT Endoscopy',
+          'Video Endoscopy',
+          'Ear Endoscopy',
+          'Digital Hearing Aid Trail & Fitting',
+          'Provides Hearing Aid',
+          'Hearing Aid Counselling',
+          'Hearing Aid Fitting Service',
+          'Pediatric Otolaryngology (Surgery)',
+          'Tongue Tie Release'
+        ]
+      },
+      {
+        id: 'surgeries-procedures',
+        title_en: 'Surgeries & Procedures',
+        title_te: 'శస్త్రచికిత్సలు & ప్రత్యేక ప్రక్రియలు',
+        items: [
+          'Pediatric Surgical Consultation',
+          'Adeno Tonsillectomy',
+          'Epidural Test Dose',
+          'Blood Transfusion',
+          'Biopsy',
+          'Foreign Body Removal',
+          'Tubectomy',
+          'Endoscopy',
+          'Small Surgical Procedures',
+          'Castration',
+          'Earlobe Repair',
+          'Preoperative Care',
+          'Post Operative Care',
+          'Bandaging'
+        ]
+      },
+      {
+        id: 'emergency-diagnostics',
+        title_en: 'Emergency, Diagnostics & General Care',
+        title_te: 'అత్యవసర సేవలు, పరీక్షలు & జనరల్ కేర్',
+        items: [
+          'Open 24x7',
+          'Emergency Service',
+          '24 Hours Emergency Service',
+          '24 Hours Centralised Oxygen',
+          '24 Hours In-House Consultants',
+          '24 Hours Sample Collection',
+          'Blood Sample Collection',
+          'Diagnostic Services',
+          'Blood Pressure Check-Up',
+          'Thyroid Care',
+          'General Check up',
+          'Nursing Care',
+          'Prescription And Medication'
+        ]
+      },
+      {
+        id: 'hospital-facilities',
+        title_en: 'Hospital Facilities',
+        title_te: 'ఆసుపత్రి సదుపాయాలు',
+        items: [
+          'Common Bathroom',
+          'Wheel Chair Accessible In Car Parking',
+          'Wheel Chair Accessible Entrance And Exit',
+          'Parking Available'
+        ]
+      }
     ];
 
-    let activeServiceCat = 'All';
+    const expandedServiceCategories = new Set(); // All collapsed by default
 
-    function renderServiceTabs() {
-      const tabsEl = document.getElementById('service-tabs');
-      if (!tabsEl) return;
-      const cats = [
-        { id: 'All', en: 'All (76)', te: 'అన్నీ (76)' },
-        { id: 'Pediatric & Neonatal', en: 'Pediatric & Neonatal', te: 'పిల్లలు & NICU' },
-        { id: 'ENT & Hearing', en: 'ENT & Hearing', te: 'ENT & వినికిడి' },
-        { id: 'Surgery & Procedures', en: 'Surgery & Procedures', te: 'శస్త్రచికిత్సలు' },
-        { id: 'Emergency & Diagnostics', en: 'Emergency & Diagnostics', te: 'ఎమర్జెన్సీ & పరీక్షలు' },
-        { id: 'Facilities', en: 'Facilities', te: 'ఆసుపత్రి సదుపాయాలు' }
-      ];
-
-      tabsEl.innerHTML = cats.map(c => `
-        <button
-          onclick="setServiceCategory('${c.id}')"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
-            activeServiceCat === c.id
-              ? 'bg-brand-dark text-white shadow'
-              : 'bg-white text-slate-700 hover:bg-brand-light border border-purple-100'
-          }"
-        >
-          ${currentLang === 'en' ? c.en : c.te}
-        </button>
-      `).join('');
+    function toggleServiceCategory(catId) {
+      if (expandedServiceCategories.has(catId)) {
+        expandedServiceCategories.delete(catId);
+      } else {
+        expandedServiceCategories.add(catId);
+      }
+      renderServicesAccordion();
     }
 
-    function setServiceCategory(cat) {
-      activeServiceCat = cat;
-      renderServiceTabs();
-      renderServices();
-    }
+    function renderServicesAccordion() {
+      const container = document.getElementById('services-accordion');
+      if (!container) return;
 
-    function renderServices() {
-      const gridEl = document.getElementById('services-grid');
-      const countEl = document.getElementById('service-count');
-      const searchEl = document.getElementById('service-search');
-      if (!gridEl) return;
+      container.innerHTML = serviceCategories.map(cat => {
+        const isOpen = expandedServiceCategories.has(cat.id);
+        const catTitle = currentLang === 'en' ? cat.title_en : cat.title_te;
+        const countLabel = currentLang === 'en' ? `${cat.items.length} Services` : `${cat.items.length} సేవలు`;
 
-      const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
-      const filtered = allServicesData.filter(item => {
-        const matchesCat = activeServiceCat === 'All' || item.cat === activeServiceCat;
-        const matchesQuery = !query || item.name.toLowerCase().includes(query) || item.cat.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
-      });
+        return `
+          <div class="rounded-2xl border ${isOpen ? 'border-brand-primary bg-brand-lightest/60 shadow-md' : 'border-purple-200 bg-brand-lightest/40 hover:bg-brand-lightest'} transition overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleServiceCategory('${cat.id}')"
+              aria-expanded="${isOpen}"
+              class="w-full px-4 sm:px-6 py-4 flex items-center justify-between gap-3 text-left transition"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-primary shrink-0"></span>
+                <span class="text-base sm:text-lg font-extrabold text-brand-deepest truncate">${catTitle}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-light text-brand-primary border border-purple-200 shrink-0">
+                  ${countLabel}
+                </span>
+              </div>
+              <span
+                aria-hidden="true"
+                class="w-8 h-8 rounded-full ${isOpen ? 'bg-brand-dark text-white' : 'bg-white text-brand-deepest border border-purple-200'} font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm transition"
+              >
+                ${isOpen ? '−' : '+'}
+              </span>
+            </button>
 
-      if (countEl) countEl.textContent = filtered.length;
-
-      if (filtered.length === 0) {
-        gridEl.innerHTML = `
-          <div class="col-span-full text-center py-8 bg-brand-lightest rounded-2xl border border-purple-100 text-slate-600 text-sm font-medium">
-            ${currentLang === 'en' ? 'No matching services found. Try another keyword.' : 'సరిపోయే సేవలు కనుగొనబడలేదు. మరొక పదంతో వెతకండి.'}
+            ${isOpen ? `
+              <div class="px-4 sm:px-6 pb-5 pt-2 border-t border-purple-100 bg-white">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2">
+                  ${cat.items.map(serviceName => `
+                    <div class="flex items-center gap-2.5 p-3 rounded-xl bg-brand-lightest border border-purple-100">
+                      <span class="w-2 h-2 rounded-full bg-brand-accent shrink-0"></span>
+                      <span class="text-xs sm:text-sm font-bold text-brand-deepest leading-snug">${serviceName}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
           </div>
         `;
-        return;
-      }
-
-      gridEl.innerHTML = filtered.map(item => `
-        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-brand-lightest/80 hover:bg-brand-light border border-purple-100 transition">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-2.5 h-2.5 rounded-full bg-brand-accent shrink-0"></span>
-            <span class="text-sm font-bold text-brand-deepest leading-snug">${item.name}</span>
-          </div>
-          <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white text-brand-primary border border-purple-100 shrink-0">
-            ${item.cat}
-          </span>
-        </div>
-      `).join('');
+      }).join('');
     }
 
     // =========================================================================
-    // 6. "OUR VEDIO" SLIDESHOW (All 8 Videos from GitHub Root, Vedio 5 as .webm)
+    // 6. "OUR VEDIO" SLIDESHOW (All 8 Videos, Vedio 5 as .webm, Fitted Without Black Bars)
     // =========================================================================
     const hospitalVideos = [
       { file: 'Vedio 1.mp4', type: 'video/mp4', label: 'Vedio 1.mp4' },
@@ -1306,6 +1286,18 @@
 
     let currentVideoIdx = 0;
 
+    function fitVideoToIntrinsicSize() {
+      const videoEl = document.getElementById('main-video-player');
+      const wrapperEl = document.getElementById('video-stage-wrapper');
+      if (!videoEl || !wrapperEl) return;
+
+      videoEl.style.width = 'auto';
+      videoEl.style.maxWidth = '100%';
+      videoEl.style.height = 'auto';
+      videoEl.style.maxHeight = '75vh';
+      wrapperEl.style.width = 'fit-content';
+    }
+
     function renderVideoSlide(index) {
       currentVideoIdx = (index + hospitalVideos.length) % hospitalVideos.length;
       const vidObj = hospitalVideos[currentVideoIdx];
@@ -1318,7 +1310,9 @@
       videoEl.pause();
       sourceEl.src = encodeURI(vidObj.file);
       sourceEl.type = vidObj.type;
+      videoEl.onloadedmetadata = fitVideoToIntrinsicSize;
       videoEl.load();
+      fitVideoToIntrinsicSize();
 
       labelEl.textContent = vidObj.label;
       counterEl.textContent = `${currentVideoIdx + 1} / ${hospitalVideos.length}`;
@@ -1527,8 +1521,7 @@
       renderHeroSlide(0);
       resetHeroAutoTimer();
 
-      renderServiceTabs();
-      renderServices();
+      renderServicesAccordion();
 
       renderVideoSlide(0);
 
